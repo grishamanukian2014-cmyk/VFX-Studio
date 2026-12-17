@@ -2,65 +2,79 @@
 
 **Open-source AI video creation.**
 
+## Your desktop launcher and workspace for AI video
+
+**Import your footage. Add your controls. Click Generate.**
+
+VFX Studio brings prompts, source video, masks, depth, edges, references, and editing into one desktop workspace. I am building it for creators who want to work on their shots without assembling a graph of ComfyUI nodes for every project.
+
+The goal is simple: prepare your shot, choose your settings, and start generation with one button. Model and runtime setup come first. **The native H3 integration is currently experimental: complete pretrained H3 inference has not yet been verified.**
+
+[Download for Windows](https://github.com/grishamanukian2014-cmyk/VFX-Studio/releases/tag/v1.0.0) · [Support on Patreon](https://patreon.com/GrishaManukian) · [Report an issue](https://github.com/grishamanukian2014-cmyk/VFX-Studio/issues)
+
 Building tools for creators, powered by open-source AI.
 
-Привет! Я Гриша, автор VFX Studio. Я создаю настольное приложение для работы с AI-видео и визуальными эффектами. VFX — это *visual effects*, то есть визуальные эффекты.
+## Why I am building this
 
-Мне хочется, чтобы автор мог взять своё видео, добавить маску, глубину, контуры и референсы и работать с ними в одном приложении. Чтобы для каждой задачи не приходилось самостоятельно собирать workflow в ComfyUI. Я также развиваю связь с Blender и монтаж внутри студии — хочу, чтобы подготовка сцены, генерация и сборка результата были ближе друг к другу.
+Hi, I am Grisha, the creator of VFX Studio. VFX stands for *visual effects*.
 
-Изначально я делал VFX Studio как платный продукт. Но потом решил сделать настольную версию бесплатной и опубликовать исходники. Мне важнее развивать этот инструмент вместе с людьми, которым он нужен, получать обратную связь и постепенно доводить его до рабочего состояния.
+I want AI video tools to feel like a creative workspace. You bring the footage and the direction; the application handles the workflow around the model. Instead of connecting nodes yourself, you work with inputs, settings, a generation timeline, and an editor.
 
-Это ещё развивающийся проект. Я не хочу обещать возможности или качество, которые пока не проверены: ниже отдельно указано, что реализовано, что проверялось и какие части остаются экспериментальными.
+I originally started VFX Studio as a paid product. I later decided to make the desktop application free and publish its source code. I want to develop it with feedback from people who need these tools and make it easier for other developers to contribute.
 
-## Скачать
+This is a project in progress. I would rather explain what still needs testing than promise results I cannot demonstrate yet.
 
-[Скачать VFX Studio 1.0.0 для Windows](https://github.com/grishamanukian2014-cmyk/VFX-Studio/releases/tag/v1.0.0)
+## A workspace around your video model
 
-- **VFX-Studio-Portable.exe** — portable: запустите файл без установки приложения.
-- **VFX-Studio-Setup.exe** — установщик с ярлыками и удалением через Windows.
-- **VFX-Studio-Blender.zip** — дополнение для Blender.
+- **Launch and prepare:** runtime installation and model download scripts, with a disk-space check before downloading weights.
+- **Bring your footage:** import video, masks, prepared depth maps, edges, and reference images.
+- **Prepare controls:** create Canny edges and align dimensions to the selected backend.
+- **Work in parts:** split longer inputs into bounded chunks, pass a boundary frame forward, and save completed parts for recovery.
+- **Follow the render:** view completed parts, progress, and approximate time estimates.
+- **Build your edit:** arrange clips on four tracks, trim, split, undo/redo, and export MP4 through FFmpeg.
+- **Connect your tools:** use the Blender addon or Python API.
 
-Это первый публичный выпуск. Внутренняя версия сборки — 0.10.0 preview. Приложение находится в разработке: полный рендер нативной H3 с комбинацией условий и качество результата пока не подтверждены. Отчёт о проверках: [H3 integration](docs/h3-integration.md).
+These are implemented application and engine features, not proof that every model/input combination produces a correct result. H3 source + mask + depth conditioning remains experimental.
 
-## Реализованные инструменты
+The H3 adapter uses native Python inference code and does not import or require ComfyUI. VFX Studio provides an alternative interface for the workflows implemented here; it does not reproduce every ComfyUI node or extension.
 
-- Импорт видео, масок, подготовленной глубины, контуров и изображений-референсов.
-- Автоматическое согласование разрешения с выбранной моделью.
-- Обработка длинного видео частями с передачей граничного кадра следующей части.
-- Просмотр завершённых частей, прогресс и приблизительная оценка времени.
-- Продолжение с последней сохранённой части после остановки.
-- Подготовка контуров Canny.
-- Монтаж на четырёх дорожках: перемещение, подрезка, разрезание, undo/redo и экспорт MP4 через FFmpeg.
-- Интеграция с Blender и Python API для собственных инструментов.
+## Download and setup
 
-Проверены запуск собранного EXE в локальном HTTP-режиме, работа интерфейса в браузере, реальный экспорт монтажа FFmpeg, Canny и отдельные сценарии checkpoints. Проверка собственного окна приложения на чистой Windows, полный цикл установки и полный pretrained inference H3 ещё не выполнены.
+Get [Release 1.0.0](https://github.com/grishamanukian2014-cmyk/VFX-Studio/releases/tag/v1.0.0):
 
-Для H3 проверены импорт нативных классов, малый forward трансформера со случайными весами и совпадение имён/размеров 144 control tensors в заголовке checkpoint. Эти проверки не доказывают качество генерации, достаточность видеопамяти или работоспособность полного рендера.
+- `VFX-Studio-Portable.exe`: launch the desktop shell without installing it.
+- `VFX-Studio-Setup.exe`: Windows installer with shortcuts and an uninstaller.
+- `VFX-Studio-Blender.zip`: Blender addon.
+- `VFX-Studio-source.zip`: source code.
+- `SHA256SUMS.txt`: download checksums.
 
-Возможности конкретных условий зависят от модели. Сочетание source + mask + depth в адаптере H3 экспериментальное. Это не обещание качества, совпадающего с демонстрационными роликами.
+Release 1.0.0 is the first public release. The internal Windows build version is **0.10.0 preview**. Portable refers to the application shell; the inference runtime and models are separate installations. This is a local desktop release.
 
-## Первый запуск
+The desktop window requires Microsoft Edge WebView2 Runtime. Runtime preparation uses Python 3.13 with the `py -3.13` launcher and Git. Downloads require internet access; the H3 adapter requires a compatible NVIDIA CUDA GPU. The EXE starts background preparation when required files are missing. Check the Engine page for errors.
 
-1. Скачайте portable EXE или установщик из Releases.
-2. Запустите VFX Studio. Для окна приложения нужен Microsoft Edge WebView2 Runtime.
-3. Для подготовки вычислительной среды установите Python 3.13 с командой `py -3.13` и Git. Понадобятся интернет и совместимый NVIDIA CUDA GPU.
-4. EXE запускает фоновую подготовку среды и моделей. Полный автоматический цикл на чистом ПК пока не проверен. Состояние и ошибки доступны на странице «Движок»; путь лога по умолчанию — `D:\AI\VFXStudio\model-setup\setup.log`.
+**Model weights are NOT included.** The selected pinned H3 + ControlNet files total **157,602,824,766 bytes** (about **157.6 GB**) according to recorded Hugging Face metadata. Allow additional space for the runtime and outputs. The downloader checks available space first.
 
-**Веса моделей не входят в программу или репозиторий. Model weights are NOT included.** Выбранный закреплённый комплект H3 с ControlNet по metadata Hugging Face занимает **157 602 824 766 байт** (около **157,6 GB**), дополнительно нужны место для среды и результатов. Загрузчик проверяет свободное место до начала загрузки. По умолчанию файлы сохраняются в `D:\AI`; пути модели и Python можно изменить через `config/desktop.json` рядом с EXE. Скрипты также используют служебные каталоги на D:, поэтому для другой структуры дисков требуется изменить параметры и пути в установочных скриптах. Наличие файлов не гарантирует достаточный объём RAM/VRAM: аппаратные требования полного H3 pipeline ещё проверяются.
+Default scripts use `D:/AI`; the default setup log is `D:/AI/VFXStudio/model-setup/setup.log`. Model and Python paths are configurable through `config/desktop.json` next to the EXE. Other drive layouts also require adjusting temporary/cache paths in the scripts.
 
-Portable относится к запуску оболочки приложения: вычислительная среда и модели устанавливаются отдельно. Генерация выполняется локально; облачная версия в этот выпуск не входит.
+## Verification status
 
-## Поддержать проект
+Checked: the built EXE starts in local HTTP mode; its interface was exercised in a browser. Real FFmpeg montage export, Canny, and selected checkpoint/recovery scenarios were tested. Native H3 classes import; a small transformer forward with random weights passed. All 144 ControlNet tensor names and shapes match the expected structure in the inspected checkpoint header.
 
-Я хочу продолжать развивать VFX Studio, но для этого мне нужна поддержка. Разработка занимает время, а полноценные проверки больших AI-моделей требуют доступа к мощным GPU и средств на вычисления.
+**Still unverified:** complete pretrained H3 inference, combined conditioning quality, parity with the reference workflow, full-model RAM/VRAM requirements, complete automatic setup on a clean PC, and the native desktop window on a clean Windows installation. The installer was compiled; a clean-machine installation test has not been performed.
 
-Если вам нравится идея и вы хотите помочь мне двигать проект дальше, поддержите меня на **[Patreon](https://patreon.com/GrishaManukian)**. Это добровольная поддержка разработки. Для работы с настольным приложением оформлять подписку не нужно.
+Small-model and header checks do not establish generation quality or sufficient hardware. See [H3 integration notes](docs/h3-integration.md).
 
-Деньги — не единственный способ помочь. Расскажите, что неудобно, пришлите воспроизводимое описание ошибки, предложите улучшение или помогите с кодом. Если проект кажется полезным, поделитесь им с другими авторами. Спасибо каждому, кто помогает мне его развивать.
+## Help me keep building
 
-## Разработка
+I want to keep improving VFX Studio, but I need support to do that. Development takes time, and testing large video models requires access to powerful GPUs and money for compute.
 
-Интерфейс и вычисления используют отдельные Python-окружения. Из корня репозитория в PowerShell:
+If you like the idea and want to help me move it forward, please consider supporting me on **[Patreon](https://patreon.com/GrishaManukian)**. Support is voluntary. You do not need a subscription to use the desktop application.
+
+You can also help by reporting reproducible bugs, suggesting improvements, contributing code, or sharing the project with other creators. Thank you to everyone helping me build it.
+
+## Development
+
+The interface and inference runtime use separate Python environments. From the repository root in PowerShell:
 
 ```powershell
 py -3.13 -m venv .venv
@@ -71,17 +85,21 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe studio_app.py --config config/desktop.json --port 0
 ```
 
-`-CheckOnly` проверяет metadata и свободное место без загрузки весов. Команда без этого параметра запускает загрузку. Требования и ограничения нативного адаптера описаны в [docs/h3-integration.md](docs/h3-integration.md).
+`-CheckOnly` checks metadata and disk space without downloading weights. Without that switch, the download script downloads model files.
 
-Архитектура: настольное приложение → VFX Engine → Model Adapter → нативная реализация модели. Контракт адаптера находится в `src/core/model_adapter.py`; H3 изолирован в `src/models/minimax_h3/`. Документация API: [docs/desktop-api.md](docs/desktop-api.md).
+Architecture: desktop application → VFX Engine → Model Adapter → native model implementation. The adapter contract is in `src/core/model_adapter.py`; H3-specific code is in `src/models/minimax_h3/`. See [Desktop API documentation](docs/desktop-api.md).
 
-Сборка EXE:
+Build the EXE:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install PyInstaller==6.22.3
 .\build_windows.ps1 -SingleFile -Python .\.venv\Scripts\python.exe
 ```
 
-Установщик собирается через Inno Setup 6 по файлу `packaging/desktop.iss` после сборки EXE.
+After building the EXE, compile `packaging/desktop.iss` with Inno Setup 6 to produce the installer.
 
-Модели и зависимости распространяются на собственных условиях. Ознакомьтесь с [лицензией MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE) перед использованием весов. Условия лицензирования собственного кода проекта пока не назначены.
+## Code and model terms
+
+The source is public, but a license for the application's own code has not yet been assigned. The open-source slogan describes the project's direction; it does not replace a code license.
+
+Models and dependencies have their own terms. Review the [MiniMax H3 model license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/LICENSE) before using its weights.
