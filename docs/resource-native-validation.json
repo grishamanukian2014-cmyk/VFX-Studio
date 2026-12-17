@@ -1,0 +1,267 @@
+{
+  "started": 1791117615.6861775,
+  "status": "completed",
+  "settings": {
+    "ram_limit_gb": 16,
+    "cpu_percent": 50,
+    "cpu_threads": 0
+  },
+  "events": [
+    {
+      "type": "resources",
+      "effective": {
+        "ram_limit_gb": 16,
+        "cpu_percent": 50,
+        "cpu_threads": 0,
+        "effective_cpu_threads": 12,
+        "cpu_limit_applied": true,
+        "ram_limit_applied": true,
+        "cpu_limit_scope": "inference_worker_and_children",
+        "ram_limit_scope": "inference_worker_resident_working_set"
+      },
+      "usage": {
+        "resident_ram_mb": 33.17,
+        "peak_resident_ram_mb": 33.17,
+        "private_commit_mb": 376.06,
+        "cpu_percent": null,
+        "cpu_scope": "inference_worker_and_children"
+      },
+      "elapsed": 0.23703265190124512
+    },
+    {
+      "type": "resolution",
+      "width": 32,
+      "height": 32,
+      "frames": 1,
+      "fps": 16,
+      "elapsed": 0.2652459144592285
+    },
+    {
+      "type": "checkpoint",
+      "completed_frames": 0,
+      "completed_chunks": 0,
+      "total_frames": 1,
+      "total_chunks": 1,
+      "elapsed": 0.376755952835083
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Подготовка кадров 1–1",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 0.38953638076782227
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Загрузка модели",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 0.3908112049102783
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Потоки CPU настроены",
+      "cpu_threads": 12,
+      "cpu_interop_threads": 1,
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 2.267613172531128
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Подготовка трансформера",
+      "component": "transformer",
+      "offload": "sequential",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 9.380041599273682
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Загрузка VAE на CPU",
+      "component": "vae",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 9.472862958908081
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Загрузка UMT5 на CPU (BF16)",
+      "component": "text_encoder",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 9.945115089416504
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Модель загружена; готова к inference",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 13.202664852142334
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Продолжение denoising с сохранённого шага",
+      "completed_steps": 2,
+      "total_steps": 2,
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 13.237617492675781
+    },
+    {
+      "type": "progress",
+      "step": 2,
+      "total": 2,
+      "chunk": 1,
+      "chunks": 1,
+      "overall": 0.98,
+      "stage": "Часть 1/1 · шаг 2/2",
+      "elapsed": 13.23939847946167
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Inference: кодирование, denoising и декодирование",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 13.24102520942688
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Вычисления: text_encoder",
+      "component": "text_encoder",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 13.512109279632568
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Завершено: text_encoder",
+      "component": "text_encoder",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 152.12995791435242
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Вычисления: vae.encode",
+      "component": "vae.encode",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 152.79107809066772
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Завершено: vae.encode",
+      "component": "vae.encode",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 156.55313372612
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Вычисления: vae.encode",
+      "component": "vae.encode",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 156.5545425415039
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Завершено: vae.encode",
+      "component": "vae.encode",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 156.80258059501648
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Вычисления: vae.decode",
+      "component": "vae.decode",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 156.85730004310608
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Завершено: vae.decode",
+      "component": "vae.decode",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 160.27660655975342
+    },
+    {
+      "type": "checkpoint",
+      "completed_frames": 1,
+      "completed_chunks": 1,
+      "total_frames": 1,
+      "total_chunks": 1,
+      "elapsed": 160.33047103881836
+    },
+    {
+      "type": "progress",
+      "step": 2,
+      "total": 2,
+      "chunk": 1,
+      "chunks": 1,
+      "overall": 0.98,
+      "stage": "Сохранено кадров: 1/1",
+      "elapsed": 160.331796169281
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Запись сохранённых кадров в MP4",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 160.96250557899475
+    },
+    {
+      "type": "stage",
+      "stage": "Часть 1/1 · Завершение записи MP4",
+      "chunk": 1,
+      "chunks": 1,
+      "elapsed": 161.48286628723145
+    },
+    {
+      "type": "resources",
+      "effective": {
+        "ram_limit_gb": 16,
+        "cpu_percent": 50,
+        "cpu_threads": 0,
+        "effective_cpu_threads": 12,
+        "cpu_limit_applied": true,
+        "ram_limit_applied": true,
+        "cpu_limit_scope": "inference_worker_and_children",
+        "ram_limit_scope": "inference_worker_resident_working_set"
+      },
+      "usage": {
+        "resident_ram_mb": 1043.8,
+        "peak_resident_ram_mb": 10519.2,
+        "private_commit_mb": 3331.39,
+        "cpu_percent": 15.3,
+        "cpu_scope": "inference_worker_and_children"
+      },
+      "elapsed": 162.430823802948
+    }
+  ],
+  "frames": 1,
+  "result": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\resource-validation\\native\\result.mp4",
+  "effective": {
+    "ram_limit_gb": 16,
+    "cpu_percent": 50,
+    "cpu_threads": 0,
+    "effective_cpu_threads": 12,
+    "cpu_limit_applied": true,
+    "ram_limit_applied": true,
+    "cpu_limit_scope": "inference_worker_and_children",
+    "ram_limit_scope": "inference_worker_resident_working_set"
+  },
+  "torch_threads": 12,
+  "final_usage": {
+    "resident_ram_mb": 1043.8,
+    "peak_resident_ram_mb": 10519.2,
+    "private_commit_mb": 3331.39,
+    "cpu_percent": 15.3,
+    "cpu_scope": "inference_worker_and_children"
+  },
+  "finished": 1791117779.2056613
+}

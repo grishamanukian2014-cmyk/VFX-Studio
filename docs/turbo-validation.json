@@ -1,0 +1,239 @@
+{
+  "date": "2026-10-06",
+  "application_version": "0.7.0",
+  "status": "passed",
+  "studio_suite": {
+    "total": 169,
+    "passed": 161,
+    "skipped_ml_tests": 8
+  },
+  "resource_ui_cases": 36,
+  "all_javascript_suites": "passed",
+  "native_inference": {
+    "test_date": "2026-10-05",
+    "scope": "Fresh 32x32 one-frame one-step native inference",
+    "status": "completed",
+    "result": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\turbo-validation\\native\\result.mp4",
+    "frames": 1,
+    "width": 32,
+    "height": 32,
+    "steps": 1,
+    "seconds": 489.4435727596283,
+    "settings": {
+      "ram_limit_gb": 0,
+      "cpu_percent": 100,
+      "cpu_threads": 0,
+      "turbo_enabled": true,
+      "turbo_cpu_target": 95,
+      "turbo_reserve_gb": 2
+    },
+    "torch_threads": 12,
+    "adaptive_samples": 479,
+    "cpu_quota_min_percent": 54,
+    "cpu_quota_max_percent": 95,
+    "peak_resident_ram_mb": 10818.07,
+    "peak_sampled_device_utilization_percent": 43,
+    "device_scope": "whole device, all processes; samples are not a sustained utilization benchmark",
+    "final_torch_memory": {
+      "available": true,
+      "scope": "inference_worker_torch_allocator",
+      "devices": [
+        {
+          "cuda_index": 0,
+          "memory_allocated_mb": 8.12,
+          "memory_reserved_mb": 20.0,
+          "memory_peak_allocated_mb": 313.9,
+          "memory_peak_reserved_mb": 424.0
+        }
+      ],
+      "telemetry_error": null
+    },
+    "evidence": "turbo-native-validation.json"
+  },
+  "offload_disabled_preflight": {
+    "date": "2026-10-05",
+    "passed": true,
+    "cpu_offload": false,
+    "effective_mode": "none",
+    "error": "Недостаточно свободной VRAM для текущего режима загрузки: только параметры трансформера требуют 32.3 ГиБ, свободно 3.2 ГиБ. Включите «Разгрузка GPU на CPU» в параметрах или используйте GPU с большей памятью. FP8-файл в этом адаптере преобразуется в выбранный dtype и не уменьшает эту границу.",
+    "seconds": 10.806595300004119,
+    "scope": "Actual checkpoint header, native meta skeleton and CUDA free bytes; no full weight load or inference"
+  },
+  "browser": {
+    "api": "actual server without mocks",
+    "viewportChecks": [
+      1400,
+      900,
+      390
+    ],
+    "system": {
+      "logical_cpus": 12,
+      "total_ram_bytes": 34279620608,
+      "cpu_limit_supported": true,
+      "ram_limit_supported": true
+    },
+    "checks": [
+      "actual computer RAM and logical core count displayed",
+      "Parameters CPU offload defaults ON, OFF shows an inline VRAM warning and persists through reload; ON restores the project without resource PUTs or AI jobs",
+      "RAM8 CPU35 threads3 real PUT persisted without changing the project",
+      "real saved resource settings and separate project survive browser reload",
+      "invalid actual API PUTs rejected without changing the last valid settings",
+      "Turbo enables all cores RAM0 CPU100, saves six real API fields, survives reload and rejects invalid CPU/reserve limits",
+      "invalid thread count reports a client error without sending a PUT",
+      "all core/CPU100 preset and RAM0 restore real default policy",
+      "no inference or recovery jobs submitted"
+    ],
+    "pageErrors": [],
+    "final_settings": {
+      "ram_limit_gb": 8,
+      "cpu_percent": 35,
+      "cpu_threads": 3,
+      "turbo_enabled": false,
+      "turbo_reserve_gb": 2,
+      "turbo_cpu_target": 95
+    },
+    "ui_write_count": 5
+  },
+  "eight_pages": {
+    "pages": [
+      "studio",
+      "edges",
+      "editor",
+      "blender",
+      "tracking",
+      "history",
+      "engine",
+      "settings"
+    ],
+    "viewportChecks": [
+      {
+        "width": 1400,
+        "page": "studio"
+      },
+      {
+        "width": 1400,
+        "page": "edges"
+      },
+      {
+        "width": 1400,
+        "page": "editor"
+      },
+      {
+        "width": 1400,
+        "page": "blender"
+      },
+      {
+        "width": 1400,
+        "page": "tracking"
+      },
+      {
+        "width": 1400,
+        "page": "history"
+      },
+      {
+        "width": 1400,
+        "page": "engine"
+      },
+      {
+        "width": 1400,
+        "page": "settings"
+      },
+      {
+        "width": 900,
+        "page": "studio"
+      },
+      {
+        "width": 900,
+        "page": "edges"
+      },
+      {
+        "width": 900,
+        "page": "editor"
+      },
+      {
+        "width": 900,
+        "page": "blender"
+      },
+      {
+        "width": 900,
+        "page": "tracking"
+      },
+      {
+        "width": 900,
+        "page": "history"
+      },
+      {
+        "width": 900,
+        "page": "engine"
+      },
+      {
+        "width": 900,
+        "page": "settings"
+      },
+      {
+        "width": 390,
+        "page": "studio"
+      },
+      {
+        "width": 390,
+        "page": "edges"
+      },
+      {
+        "width": 390,
+        "page": "editor"
+      },
+      {
+        "width": 390,
+        "page": "blender"
+      },
+      {
+        "width": 390,
+        "page": "tracking"
+      },
+      {
+        "width": 390,
+        "page": "history"
+      },
+      {
+        "width": 390,
+        "page": "engine"
+      },
+      {
+        "width": 390,
+        "page": "settings"
+      }
+    ],
+    "inputPreserved": true,
+    "historyWorks": true,
+    "transfers": [
+      "real Canny export -> generation",
+      "real FFmpeg export -> generation",
+      "tracking attachment survives navigation, hidden playback paused"
+    ],
+    "pageErrors": []
+  },
+  "restart": {
+    "date": "2026-10-05",
+    "passed": true,
+    "settings": {
+      "ram_limit_gb": 0,
+      "cpu_percent": 100,
+      "cpu_threads": 0,
+      "turbo_enabled": true,
+      "turbo_reserve_gb": 1.5,
+      "turbo_cpu_target": 93
+    },
+    "api_version": "0.7.0",
+    "persist_method": "ResourcePolicy.update then EXE startup; HTTP/UI PUT separately verified"
+  },
+  "limitations": [
+    "Tiny one-frame smoke test does not establish long video speed or quality",
+    "CPU target is a ceiling with feedback, useful operators may use less",
+    "No artificial GPU or RAM filling; no CPU-operator migration to CUDA",
+    "GPU readouts cover the whole device; worker PyTorch allocator stats are separate",
+    "Full GPU pipeline was rejected on 4GB; execution on a sufficiently large GPU remains untested",
+    "Physical working-set budget does not reduce commitment, weight size or VRAM",
+    "Memory monitoring cannot preempt an already running native allocation"
+  ],
+  "model_weights_included": false
+}

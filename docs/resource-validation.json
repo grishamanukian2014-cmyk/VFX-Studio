@@ -1,0 +1,117 @@
+{
+  "date": "2026-10-05",
+  "application_version": "0.6.0",
+  "status": "passed",
+  "studio_suite": {
+    "total": 126,
+    "passed": 118,
+    "skipped_ml_tests": 8
+  },
+  "native_ml_tests": {
+    "passed": 8,
+    "real_scheduler_all_30_resume_boundaries": true
+  },
+  "resource_ui_tests": {
+    "passed": 25
+  },
+  "windows_os_limits": {
+    "passed_tests": 10,
+    "cpu_hard_cap_busy_children_target_percent": 2,
+    "cpu_assertion_upper_bound_percent": 3.5,
+    "resident_limit_mib": 128,
+    "virtual_allocation_mib": 256,
+    "scope": "CPU worker+children; RAM worker resident only"
+  },
+  "real_weights_worker": {
+    "settings": {
+      "ram_limit_gb": 16,
+      "cpu_percent": 50,
+      "cpu_threads": 0
+    },
+    "effective": {
+      "ram_limit_gb": 16,
+      "cpu_percent": 50,
+      "cpu_threads": 0,
+      "effective_cpu_threads": 12,
+      "cpu_limit_applied": true,
+      "ram_limit_applied": true,
+      "cpu_limit_scope": "inference_worker_and_children",
+      "ram_limit_scope": "inference_worker_resident_working_set"
+    },
+    "torch_threads": 12,
+    "status": "completed",
+    "result": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\resource-validation\\native\\result.mp4",
+    "frames": 1,
+    "width": 32,
+    "height": 32,
+    "seconds": 163.51948380470276,
+    "final_usage": {
+      "resident_ram_mb": 1043.8,
+      "peak_resident_ram_mb": 10519.2,
+      "private_commit_mb": 3331.39,
+      "cpu_percent": 15.3,
+      "cpu_scope": "inference_worker_and_children"
+    },
+    "scope": "Resume saved final-step latents, recompute text/VAE conditions, VAE decode and MP4; no repeated denoising",
+    "evidence": "resource-native-validation.json"
+  },
+  "packaged_browser": {
+    "api": "actual server without mocks",
+    "viewportChecks": [
+      1400,
+      900,
+      390
+    ],
+    "system": {
+      "logical_cpus": 12,
+      "total_ram_bytes": 34279620608,
+      "cpu_limit_supported": true,
+      "ram_limit_supported": true
+    },
+    "checks": [
+      "actual computer RAM and logical core count displayed",
+      "RAM8 CPU35 threads3 real PUT persisted without changing the project",
+      "real saved resource settings and separate project survive browser reload",
+      "invalid actual API PUTs rejected without changing the last valid settings",
+      "invalid thread count reports a client error without sending a PUT",
+      "all core/CPU100 preset and RAM0 restore real default policy",
+      "no inference or recovery jobs submitted"
+    ],
+    "pageErrors": [],
+    "final_settings": {
+      "ram_limit_gb": 8,
+      "cpu_percent": 35,
+      "cpu_threads": 3
+    },
+    "ui_write_count": 3
+  },
+  "application_restart": {
+    "date": "2026-10-05",
+    "passed": true,
+    "settings": {
+      "ram_limit_gb": 8.0,
+      "cpu_percent": 35,
+      "cpu_threads": 3
+    },
+    "api_version": "0.6.0"
+  },
+  "page_regression": {
+    "checks": 21,
+    "errors": [],
+    "input_preserved": true,
+    "history_works": true,
+    "transfers": [
+      "real Canny export -> generation",
+      "real FFmpeg export -> generation",
+      "tracking attachment survives navigation, hidden playback paused"
+    ]
+  },
+  "model_weights_included": false,
+  "limitations": [
+    "Caps concern AI worker only, not UI/Canny/editor/Blender",
+    "CPU is a ceiling, not a guaranteed utilization target",
+    "RAM limit does not reduce virtual commitment, weight size or VRAM",
+    "Hard CPU and resident RAM caps are Windows-specific; numerical threads remain portable",
+    "Long video quality and very low RAM model runs remain unverified"
+  ]
+}

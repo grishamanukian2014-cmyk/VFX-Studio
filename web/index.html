@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VFX Studio</title>
+<meta name="application-name" content="VFX Studio">
+<link rel="icon" href="assets/vfx-studio-ai.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="edge.css">
+<link rel="stylesheet" href="branding.css">
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="blender.css">
+<link rel="stylesheet" href="tracking.css">
+<link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="resources.css">
+<link rel="stylesheet" href="appearance.css">
+<link rel="stylesheet" href="file-interactions.css"><link rel="stylesheet" href="studio-updates.css"><link rel="stylesheet" href="nle.css">
+<script src="appearance.js"></script>
+</head>
+<body>
+<header class="app-header"><a class="brand" href="#/studio" aria-label="VFX Studio"><span class="brand-logo logo-crop"><img src="assets/vfx-studio-ai.png" alt=""></span><span class="brand-lockup"><span class="brand-name">VFX Studio</span></span><small>PREVIEW</small></a><div class="header-right"><a class="quiet" href="#/settings">Аккаунт</a><div class="engine-pill" id="engine-pill"><i></i><span>Проверяем движок</span></div><button class="quiet" id="open-project">Открыть</button><input type="file" id="project-file" accept="application/json,.json" hidden><button class="quiet" id="save-project">↓ Сохранить проект</button></div></header>
+<aside class="sidebar"><p class="navigation-label">РАБОЧЕЕ ПРОСТРАНСТВО</p><nav class="app-navigation" aria-label="Разделы VFX Studio">
+<a class="navigation-link active" data-view="studio" href="#/studio" title="Генерация видео" aria-current="page"><svg class="navigation-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg><span>Генерация</span></a>
+<a class="navigation-link" data-view="edges" href="#/edges" title="Создание контуров"><svg class="navigation-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 5-10 4 7 4-10 5 13"/></svg><span>Контуры</span></a>
+<a class="navigation-link" data-view="editor" href="#/editor" title="Монтаж и экспорт видео"><svg class="navigation-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 7.5 12 13m-12-4 12-13M12 12h.01"/></svg><span>Видеоредактор</span></a>
+<a class="navigation-link" data-view="blender" href="#/blender" title="Живой просмотр Blender"><svg class="navigation-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 9-4 9 4v9l-9 4-9-4ZM3 8l9 4 9-4M12 12v9"/></svg><span>Blender</span></a>
+<a class="navigation-link" data-view="tracking" href="#/tracking" title="Просмотр точек трекинга"><svg class="navigation-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Трекинг</span></a>
+<a class="navigation-link navigation-secondary" data-view="history" href="#/history" title="История задач генерации"><svg class="navigation-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7m2-4v5l3 2"/></svg><span>История</span></a>
+<a class="navigation-link" data-view="engine" href="#/engine" title="Состояние локального движка"><svg class="navigation-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg><span>Движок</span></a>
+<a class="navigation-link" data-view="settings" href="#/settings" title="Ресурсы, Turbo и память модели"><svg class="navigation-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="#101218"/><circle cx="15" cy="17" r="3" fill="#101218"/></svg><span>Параметры</span></a>
+<a class="navigation-link" data-view="help" href="#/help"><span>Справка и о программе</span></a></nav><div class="sidebar-note"><span class="sidebar-note-dot"></span><div><strong>Локальная студия</strong><span>Материалы на вашем компьютере</span></div></div></aside>
+<div class="shell">
+<main id="workspace">
+<section class="app-page" data-page="studio" aria-labelledby="page-title-studio">
+<div class="page-heading intro"><div><h1 id="page-title-studio" data-page-heading tabindex="-1">Генерация видео</h1><p class="subtitle">Задайте сцену, добавьте материалы и настройте результат.</p></div></div>
+<div class="workspace">
+<div class="main-column">
+<section class="panel viewer-panel"><div class="panel-heading"><h2><span class="number">01</span> Холст</h2><span class="muted" id="canvas-format">832 × 480 · 5 с</span></div>
+<div class="viewer" id="viewer"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="viewer-empty" id="viewer-empty"><div class="aperture logo-crop"><img src="assets/vfx-studio-ai.png" alt="Логотип VFX Studio"></div><h3>Здесь начнётся ваша сцена</h3><p>Нажмите на холст или перетащите сюда видео.<br>Готовое видео появится на холсте.</p><div class="format-label">VFX Studio <span> / </span> OUTPUT</div></div>
+<video id="output" controls playsinline hidden></video>
+<div class="job-overlay" id="job-overlay" hidden><div class="spinner"></div><strong id="job-stage">Подготовка</strong><div class="progress-track"><div id="job-progress"></div></div><button class="quiet" id="cancel">Остановить</button></div>
+</div><div class="viewer-footer"><span id="result-status"><i class="small-dot"></i> Ожидание генерации</span><button id="resume-generation" class="quiet" aria-describedby="resume-hint" hidden>Продолжить генерацию</button><button id="edit-generated" class="quiet" hidden>✂ В редактор</button><a id="download" class="quiet" hidden>↓ Скачать MP4</a></div><p class="resume-hint" id="resume-hint" role="status" hidden></p><pre class="error" id="job-error" hidden></pre></section>
+
+<section id="generation-timeline" class="panel render-timeline" hidden>
+<h2>Таймлайн генерации</h2><p id="generation-eta" class="muted" role="status"></p>
+<div id="generation-parts" class="render-parts"></div><video id="part-player" controls playsinline hidden></video>
+<p id="part-caption" class="muted"></p><button id="part-to-editor" class="quiet" hidden>Добавить отрывок в монтаж</button>
+</section>
+<section class="panel materials"><div class="panel-heading"><h2><span class="number">02</span> Материалы</h2><span class="muted">Необязательно для генерации по тексту</span></div><div class="mode-tabs" role="group" aria-label="Режим управления"><button class="selected" data-mode="source">Исходник + маска</button><button data-mode="depth">Глубина</button><button data-mode="edges">Контуры</button></div>
+<div class="upload-grid">
+<div class="upload-card" data-role="source"><input id="file-source" type="file" accept="video/*,.mkv,.avi" hidden><button class="remove" aria-label="Удалить исходник" hidden>×</button><label for="file-source"><img hidden alt="Превью исходника"><span class="upload-icon">▻</span><strong>Исходное видео</strong><span class="file-info">Нажмите сюда или перетащите файл</span><small>MP4, MOV, MKV, WEBM</small></label></div>
+<div class="upload-card" data-role="mask"><input id="file-mask" type="file" accept="video/*,.mkv,.avi" hidden><button class="remove" aria-label="Удалить маску" hidden>×</button><label for="file-mask"><img hidden alt="Превью маски"><span class="upload-icon mask-icon">◐</span><strong>Видео маски</strong><span class="file-info">Где менять сцену</span><small id="mask-polarity">ЧЁРНОЕ — ГЕНЕРАЦИЯ</small></label></div>
+<div class="upload-card" data-role="depth" hidden><input id="file-depth" type="file" accept="video/*,.mkv,.avi" hidden><button class="remove" aria-label="Удалить глубину" hidden>×</button><label for="file-depth"><img hidden alt="Превью глубины"><span class="upload-icon">▱</span><strong>Видео глубины</strong><span class="file-info">Готовая карта глубины</span><small>СИНХРОНИЗИРОВАННЫЕ КАДРЫ</small></label></div>
+<div class="upload-card" data-role="edges" hidden><input id="file-edges" type="file" accept="video/*,.mkv,.avi" hidden><button class="remove" aria-label="Удалить контуры" hidden>×</button><label for="file-edges"><img hidden alt="Превью контуров"><span class="upload-icon">⌁</span><strong>Видео контуров</strong><span class="file-info">Готовые контуры сцены</span><small>MP4, MOV, MKV, WEBM</small></label></div>
+</div><p class="control-note" id="control-note">Возможности управления определяются выбранной моделью.</p>
+<div class="reference-row upload-card" data-role="reference"><input id="file-reference" type="file" accept="image/png,image/jpeg,image/webp" hidden><button class="remove" aria-label="Удалить референс" hidden>×</button><label for="file-reference"><img hidden alt="Превью референса"><span class="upload-icon">▧</span><div><strong>Референс</strong><span class="file-info">Добавьте изображение персонажа или сцены</span></div><span class="ref-plus">＋</span></label></div>
+<div class="reference-row upload-card end-reference" data-role="end_frame"><input id="file-end_frame" type="file" accept="image/png,image/jpeg,image/webp" hidden><button class="remove" aria-label="Удалить конечный кадр" hidden>×</button><label for="file-end_frame"><img hidden alt="Превью конечного кадра"><span class="upload-icon">▣</span><div><strong>Конечный кадр</strong><span class="file-info">К какому изображению должно прийти видео</span></div><span class="ref-plus">＋</span></label></div>
+<p class="control-note">Референс задаёт образ сцены. Конечный кадр направляет завершение ролика; точное совпадение пикселей не гарантируется.</p>
+<p class="inline-error" id="upload-error" role="alert" hidden></p></section>
+</div>
+<aside class="panel settings"><div class="panel-heading"><h2>Режиссура сцены</h2><span class="spark">✦</span></div><label for="backend">Модель</label><select id="backend"><option>Подключаем движок…</option></select><div class="divider"></div><label for="prompt">Что должно произойти?</label><textarea id="prompt" rows="7" placeholder="A cinematic shot of a futuristic city at dusk, soft volumetric light, slow camera movement…" maxlength="10000"></textarea><div class="prompt-foot"><span>Для первого теста используйте английский</span><span id="char-count">0</span></div><button id="example" class="text-button">↗ Пример промпта</button>
+<div class="divider"></div><div class="label-line"><h3>Формат</h3><span id="size-rule">px</span></div><label class="auto-size"><input id="auto-size" type="checkbox" checked> Размер из файла</label><p id="size-source" class="size-source" aria-live="polite">Импортируйте видео — размер определится автоматически.</p><div class="preset-row"><button data-size="832,480" class="selected">▭ 16:9</button><button data-size="480,832">▯ 9:16</button><button data-size="512,512">□ 1:1</button></div><div class="two"><div><label for="width">Ширина</label><input id="width" type="number" value="832" min="16" max="1920" step="16"></div><div><label for="height">Высота</label><input id="height" type="number" value="480" min="16" max="1920" step="16"></div></div>
+<label for="chunk-seconds">Максимум секунд в части</label><input id="chunk-seconds" type="number" min="0.1" max="10" step="0.1" value="10"><p class="size-source">Длинное видео обрабатывается частями с общим граничным кадром. Маска и управляющие видео режутся синхронно.</p>
+<label class="auto-size"><input id="match-source" type="checkbox" checked> Полная длина исходника</label><p id="timeline-source" class="size-source" aria-live="polite">Кадры и FPS будут взяты из видео.</p>
+<div class="two"><div><label for="frames">Кадры</label><input id="frames" type="number" value="81" min="1" step="1"></div><div><label for="fps">FPS</label><input id="fps" type="number" value="16" min=".001" max="240" step="any"></div></div>
+<div class="divider"></div><label for="steps">Шаги <output id="steps-value">30</output></label><input id="steps" type="range" min="5" max="60" value="30" step="5"><div class="range-labels"><span>Быстрый тест</span><span>Больше деталей</span></div><details class="advanced"><summary>Расширенные настройки</summary><label for="negative_prompt">Негативный промпт</label><textarea id="negative_prompt" rows="3" placeholder="blur, flicker, watermark"></textarea><div class="two"><div><label for="guidance">Guidance</label><input id="guidance" type="number" min="1" max="20" step="0.5" value="5"></div><div><label for="seed">Seed</label><input id="seed" type="number" min="-1" max="9007199254740991" value="-1"></div></div><p class="muted">−1 — случайный seed</p><label for="dtype">Точность вычислений</label><select id="dtype"><option value="bfloat16">BF16</option><option value="float16">FP16</option></select><label class="check"><input id="black_generates" type="checkbox" checked> Чёрная область маски — генерация</label></details>
+<div class="action-box"><button id="generate" class="primary" disabled><span>✦</span> Создать видео <span>↗</span></button><p id="generate-hint">Дождитесь загрузки весов и установки среды</p><p id="form-error" class="inline-error" role="alert" hidden></p></div><div class="private-note">◈ Ваши материалы остаются на компьютере</div></aside>
+</div>
+</section>
+
+<section class="app-page" data-page="edges" aria-labelledby="page-title-edges" hidden>
+<div class="page-heading"><div><h1 id="page-title-edges" data-page-heading tabindex="-1">Создание контуров</h1><p class="subtitle">Подготовьте контуры исходного видео для управления генерацией.</p></div></div>
+<section class="panel edge-studio" id="edge-studio"><div class="panel-heading"><h2><span class="number">CANNY</span> Создание контуров</h2><button class="quiet" id="edge-close">В генерацию →</button></div>
+<div class="edge-toolbar"><div><strong>Видео-источник</strong><span id="edge-source-name">Нажмите здесь или перетащите видео.</span></div><button class="quiet" id="edge-pick" hidden>Выбрать видео</button><input id="edge-file" type="file" accept="video/*,.mkv,.avi" hidden></div>
+<div class="edge-preview"><div><span>Исходный кадр</span><img id="edge-source-preview" alt="Исходный кадр" hidden></div><div><span>Контуры Canny</span><img id="edge-result-preview" alt="Предпросмотр контуров" hidden></div></div>
+<div class="edge-frame"><label for="edge-frame">Кадр предпросмотра <output id="edge-frame-value">0</output></label><input id="edge-frame" type="range" min="0" max="0" value="0"></div>
+<div class="edge-controls"><div><label for="edge-low">Нижний порог</label><input id="edge-low" type="number" value="100" min="0" max="2040" step="1"></div><div><label for="edge-high">Верхний порог</label><input id="edge-high" type="number" value="200" min="0" max="2040" step="1"></div><div><label for="edge-blur">Сглаживание</label><select id="edge-blur"><option value="0">Нет</option><option value="3">3</option><option value="5" selected>5</option><option value="7">7</option><option value="9">9</option><option value="11">11</option></select></div><div><label for="edge-sigma">Sigma</label><input id="edge-sigma" type="number" value="1" min="0" max="10" step=".1"></div><div><label for="edge-aperture">Sobel</label><select id="edge-aperture"><option>3</option><option>5</option><option>7</option></select></div><div><label for="edge-thickness">Толщина линии</label><input id="edge-thickness" type="number" value="1" min="1" max="9"></div><div><label for="edge-close-gaps">Замыкание пробелов</label><input id="edge-close-gaps" type="number" value="0" min="0" max="5"></div><div><label for="edge-contrast">Контраст</label><input id="edge-contrast" type="number" value="1" min=".1" max="4" step=".1"></div><div><label for="edge-brightness">Яркость</label><input id="edge-brightness" type="number" value="0" min="-100" max="100"></div><div><label for="edge-clahe-clip">CLAHE clip</label><input id="edge-clahe-clip" type="number" value="2" min="1" max="10" step=".1"></div><div><label for="edge-long-side">Длинная сторона</label><input id="edge-long-side" type="number" value="0" min="0" max="3840" step="2" placeholder="0 = исходный"></div><div><label for="edge-fps">FPS результата</label><input id="edge-fps" type="number" value="0" min="0" max="120" step=".1" placeholder="0 = исходный"></div><div><label for="edge-start">Начало, сек</label><input id="edge-start" type="number" value="0" min="0" step=".01"></div><div><label for="edge-end">Конец, сек</label><input id="edge-end" type="number" min="0" step=".01" placeholder="до конца"></div></div>
+<div class="edge-checks"><label><input id="edge-l2" type="checkbox" checked> Точный градиент L2</label><label><input id="edge-clahe" type="checkbox"> Выравнивание локального контраста</label><label><input id="edge-invert" type="checkbox"> Инвертировать контуры</label></div>
+<div class="edge-actions"><button class="quiet" id="edge-preview">Обновить предпросмотр</button><button class="primary" id="edge-create" disabled>Создать видео контуров <span>↗</span></button></div><div class="edge-progress" id="edge-progress" hidden><div class="progress-track"><div id="edge-progress-bar"></div></div><span id="edge-progress-label">Обработка…</span><button class="quiet" id="edge-cancel">Остановить</button></div><p class="inline-error" id="edge-error" role="alert" hidden></p><div class="edge-ready" id="edge-ready" hidden><span>Видео готово и сохранено в материалах.</span><button class="quiet" id="edge-use">В генерацию →</button></div></section>
+</section>
+
+<section class="app-page" data-page="editor" aria-labelledby="page-title-editor" hidden>
+<div class="page-heading"><div><h1 id="page-title-editor" data-page-heading tabindex="-1">Видеоредактор</h1><p class="subtitle">Задайте диапазон, кадрирование и звук, затем экспортируйте MP4.</p></div></div>
+<div class="nle-mode-switch"><button id="nle-mode-timeline" class="quiet" type="button">Монтаж · таймлайн</button><button id="nle-mode-clip" class="quiet" type="button">Обработка одного клипа</button></div>
+<section class="panel nle-editor" id="nle-editor">
+<div class="nle-toolbar"><button id="nle-import" class="primary" type="button">Импортировать видео</button><input id="nle-files" type="file" accept="video/*,.mkv,.avi" multiple hidden><button id="nle-source" type="button">Из генерации</button><button id="nle-undo" type="button" title="Ctrl+Z">↶</button><button id="nle-redo" type="button" title="Ctrl+Shift+Z">↷</button><button id="nle-save" type="button">Сохранить монтаж</button><button id="nle-open" type="button">Открыть монтаж</button><input id="nle-project-file" type="file" accept="application/json,.json" hidden></div>
+<div class="nle-top"><aside class="nle-library" id="nle-library" aria-label="Медиатека"><p class="muted">Перетащите видео сюда или нажмите «Импортировать видео».</p></aside><div class="nle-monitor"><video id="nle-video" playsinline preload="metadata"></video><div class="nle-player-controls"><button id="nle-play" type="button">▶</button><output id="nle-time">00:00.00</output><button id="nle-split" type="button">Разрезать</button><button id="nle-delete" type="button">Удалить клип</button></div><input id="nle-seek" type="range" min="0" max="10" step="0.01" value="0" aria-label="Позиция таймлайна"></div><aside id="nle-inspector" class="nle-inspector"><h3>Выбранный клип</h3><p id="nle-selected-name" class="muted">Выберите клип на таймлайне</p><label>Позиция, с<input id="nle-start" type="number" min="0" step="0.01"></label><label>Вход, с<input id="nle-in" type="number" min="0" step="0.01"></label><label>Выход, с<input id="nle-out" type="number" min="0" step="0.01"></label><label>Дорожка<select id="nle-track"><option value="0">V1</option><option value="1">V2</option><option value="2">V3</option><option value="3">V4</option></select></label><label>Громкость<input id="nle-volume" type="range" min="0" max="3" step="0.05" value="1"></label><label><input id="nle-mute" type="checkbox">Без звука</label></aside></div>
+<div class="nle-timeline-toolbar"><span>Перемещайте клипы, тяните края для подрезки</span><label>Масштаб<input id="nle-zoom" type="range" min="20" max="180" step="5" value="60"></label></div>
+<div class="nle-scroll"><div id="nle-timeline" class="nle-timeline"><div id="nle-ruler" class="nle-ruler"></div><div id="nle-playhead" class="nle-playhead"></div><div class="nle-lane" data-track="3"><span>V4</span></div><div class="nle-lane" data-track="2"><span>V3</span></div><div class="nle-lane" data-track="1"><span>V2</span></div><div class="nle-lane" data-track="0"><span>V1</span></div></div></div>
+<div class="nle-export"><label>Ширина<input id="nle-width" type="number" min="32" max="3840" step="2" value="1280"></label><label>Высота<input id="nle-height" type="number" min="32" max="3840" step="2" value="720"></label><label>FPS<input id="nle-fps" type="number" min="1" max="120" step="any" value="24"></label><button id="nle-export" class="primary" type="button">Экспорт MP4</button><button id="nle-cancel" type="button" hidden>Отменить экспорт</button><a id="nle-download" class="quiet" hidden download>Скачать MP4</a></div><progress id="nle-progress" value="0" max="1" hidden></progress><p id="nle-message" role="status" aria-live="polite"></p></section>
+<section class="panel video-editor" id="video-editor">
+<div class="panel-heading"><h2>✂ Видеоредактор</h2><span class="muted">FFmpeg · экспорт отдельного MP4</span></div>
+<div class="editor-toolbar"><button id="edit-pick" hidden>Открыть видео</button><input id="edit-file" type="file" accept="video/*,.mkv,.avi" hidden><button class="quiet" id="edit-from-studio">Взять из студии</button><span id="edit-source-name">Нажмите на область просмотра или перетащите видео</span></div>
+<div class="editor-layout"><div class="editor-monitor"><video id="edit-video" controls playsinline preload="metadata" hidden></video><div id="edit-empty"><span class="drop-large-icon" aria-hidden="true">↥</span><strong>Нажмите или перетащите видео</strong><span>MP4, MOV, MKV, WEBM · Можно также взять исходник из студии</span></div><p id="edit-play-error" class="inline-error" hidden>Браузер не воспроизводит этот формат. Экспорт в MP4 может работать; задайте диапазон численно.</p><div class="editor-markers"><button class="quiet" id="edit-mark-in">Начало здесь</button><button class="quiet" id="edit-mark-out">Конец здесь</button><button class="quiet" id="edit-play-range">Проиграть диапазон</button></div><p class="muted">Здесь показан исходник. Кадрирование и поворот будут видны в результате экспорта.</p><div id="edit-result" hidden><strong>Результат монтажа</strong><video id="edit-result-video" controls playsinline preload="metadata"></video><div class="editor-toolbar"><a id="edit-download" class="quiet" download="vfx-edit.mp4">↓ Скачать MP4</a><button id="edit-use">В генерацию →</button><button class="quiet" id="edit-continue">Редактировать дальше</button></div></div></div>
+<div class="editor-controls"><fieldset id="edit-fields"><legend>Параметры монтажа</legend><div class="editor-grid">
+<label>Начало, сек<input id="edit-start" type="number" min="0" step=".01" value="0"></label><label>Конец, сек<input id="edit-end" type="number" min="0" step=".01" placeholder="До конца"></label>
+<label>Скорость<select id="edit-speed"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="4">4×</option></select></label><label>FPS<input id="edit-fps" type="number" min="0" max="240" step="any" value="0"></label>
+<label>Длинная сторона, px<input id="edit-long_side" type="number" min="0" max="3840" step="2" value="0"></label><label>Поворот<select id="edit-rotation"><option value="0">Без поворота</option><option value="90">90° по часовой</option><option value="180">180°</option><option value="270">90° против часовой</option></select></label>
+</div><p class="muted">0 для размера и FPS — сохранить исходные. Размер только уменьшается.</p><h3>Убрать края, px</h3><div class="editor-grid"><label>Слева<input id="edit-crop_left" type="number" min="0" step="1" value="0"></label><label>Справа<input id="edit-crop_right" type="number" min="0" step="1" value="0"></label><label>Сверху<input id="edit-crop_top" type="number" min="0" step="1" value="0"></label><label>Снизу<input id="edit-crop_bottom" type="number" min="0" step="1" value="0"></label></div>
+<label class="editor-check"><input id="edit-flip" type="checkbox"> Отразить по горизонтали</label><h3>Звук и качество</h3><label class="editor-check"><input id="edit-mute" type="checkbox"> Удалить звук</label><div class="editor-grid"><label>Громкость, %<input id="edit-volume" type="number" min="0" max="300" step="10" value="100"></label><label>Качество CRF<input id="edit-crf" type="number" min="12" max="30" value="18"></label></div><p class="muted">Меньше CRF — выше качество и больше файл. Сохраняется первая звуковая дорожка, если она есть. AI-генерация пока не переносит звук.</p><button class="quiet" id="edit-reset">Сбросить настройки</button></fieldset>
+<p id="edit-summary" class="muted"></p><button class="primary" id="edit-export" disabled>Экспортировать MP4 ↗</button><div id="edit-progress" hidden><div class="progress-track"><div id="edit-progress-bar"></div></div><span id="edit-stage">Экспорт…</span><button class="quiet" id="edit-cancel">Отменить</button></div><p id="edit-error" class="inline-error" role="alert" hidden></p></div></div>
+<div class="editor-history"><h3>Последние экспорты</h3><div id="edit-history">Экспортов пока нет.</div></div>
+</section>
+</section>
+
+<section class="app-page" data-page="blender" aria-labelledby="page-title-blender" hidden>
+<div class="page-heading"><div><h1 id="page-title-blender" data-page-heading tabindex="-1">Живой просмотр Blender</h1><p class="subtitle">Следите за сценой и рендером, передавайте готовые кадры в генерацию.</p></div></div>
+<section class="panel blender-panel" id="blender-live" aria-label="Живой просмотр Blender">
+<div class="panel-heading"><h2><span class="blender-symbol" aria-hidden="true">◉</span> Blender · живой просмотр</h2><span class="blender-state" id="blender-state" data-status="disconnected"><i></i><span id="blender-state-label">Ожидаем подключение</span></span></div>
+<div class="blender-preview" id="blender-preview"><img id="blender-image" alt="Текущий кадр из Blender" hidden><div class="blender-empty" id="blender-empty"><span aria-hidden="true">▧</span><strong>Ваша сцена из Blender</strong><p>В Blender откройте боковую панель N → VFX Studio<br>и включите живой просмотр.</p></div><span class="blender-preview-caption" id="blender-preview-caption" hidden>Предпросмотр сцены</span></div>
+<div class="blender-details"><div class="blender-scene-line"><strong id="blender-scene">Сцена не подключена</strong><span id="blender-frame">—</span></div><div class="progress-track" id="blender-progress" role="progressbar" aria-label="Прогресс рендера Blender" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="blender-progress-bar"></div></div><p id="blender-message" class="muted">Кадры сцены и прогресс рендера будут обновляться здесь. AI-результат появится на холсте после генерации.</p><p id="blender-preview-error" class="inline-error" role="status" hidden></p></div>
+<div class="blender-toolbar"><a href="/api/v1/integrations/blender/addon" class="quiet" download="VFX_Studio_AI_Blender_Addon.zip">↓ Плагин Blender</a><button id="blender-refresh" class="quiet" title="Проверить подключение">Обновить ↻</button><button id="blender-pause" class="quiet" hidden>Приостановить просмотр</button><button id="blender-use" class="quiet" hidden>В генерацию →</button></div>
+</section>
+</section>
+
+<section class="app-page" data-page="tracking" aria-labelledby="page-title-tracking" hidden>
+<div class="page-heading"><div><h1 id="page-title-tracking" data-page-heading tabindex="-1">Точки трекинга</h1><p class="subtitle">Просматривайте точки Motion Tracking поверх кадров исходного видео.</p></div></div>
+<details class="panel tracking-panel" id="tracking-panel" open>
+<summary><strong>⌖ Точки трекинга</strong><span id="tracking-summary">Дополнительный просмотр</span></summary>
+<div class="tracking-body">
+<p class="tracking-note">Просмотр трекинга; точки не передаются в AI-модель.</p>
+<div class="tracking-toolbar"><button class="quiet" id="tracking-pick">Импорт JSON из Blender</button><input type="file" id="tracking-file" accept="application/json,.json" hidden><button class="quiet" id="tracking-clear" disabled>Удалить трекинг</button><span id="tracking-name">Трекинг не загружен</span></div>
+<div class="tracking-toolbar"><button class="quiet" id="tracking-current">Исходник из студии</button><button class="quiet" id="tracking-video-pick">Другое видео для просмотра</button><input type="file" id="tracking-video-file" accept="video/*,.mkv,.avi" hidden><span id="tracking-source-name">Можно просматривать точки без видео</span></div>
+<div class="tracking-preview" id="tracking-preview"><video id="tracking-video" playsinline preload="metadata" hidden></video><canvas id="tracking-canvas" aria-label="Точки трекинга поверх текущего кадра"></canvas><p id="tracking-empty">Импортируйте точки Motion Tracking из Blender.</p></div>
+<div class="tracking-transport"><button class="quiet" id="tracking-play" disabled>▶ Воспроизвести</button><button class="quiet" id="tracking-prev" aria-label="Предыдущий кадр" disabled>‹</button><input id="tracking-frame" type="range" min="0" max="0" step="1" value="0" aria-label="Кадр сцены" disabled><button class="quiet" id="tracking-next" aria-label="Следующий кадр" disabled>›</button><output id="tracking-frame-value">Кадр —</output></div>
+<div class="tracking-options"><label><input id="tracking-visible" type="checkbox" checked> Показывать точки</label><label><input id="tracking-labels" type="checkbox" checked> Подписи</label><label>Размер точек <input id="tracking-size" type="range" min="2" max="12" step="1" value="5"></label><label>Цвет <input id="tracking-color" type="color" value="#78d8b5"></label><label>След, кадров <input id="tracking-trail" type="number" min="0" max="120" step="1" value="0"></label><label>Смещение, кадров <input id="tracking-offset" type="number" step="1" min="-1000000" max="1000000" value="0"></label></div>
+<p id="tracking-alignment" class="tracking-note"></p><p id="tracking-warning" class="tracking-warning" hidden></p>
+<div class="tracking-track-heading"><strong>Точки</strong><button class="quiet" id="tracking-all" disabled>Выбрать все</button><button class="quiet" id="tracking-none" disabled>Снять выбор</button><span id="tracking-count">—</span></div><div class="tracking-track-list" id="tracking-tracks"></div>
+<p id="tracking-error" class="inline-error" role="alert" hidden></p>
+</div></details>
+</section>
+
+<section class="app-page" data-page="history" aria-labelledby="page-title-history" hidden>
+<div class="page-heading"><div><h1 id="page-title-history" data-page-heading tabindex="-1">История генераций</h1><p class="subtitle">Откройте задачу, чтобы посмотреть её состояние и готовое видео.</p></div></div>
+<section id="history"><div class="history-heading"><h2>Последние задачи</h2><button id="refresh-history" class="quiet">Обновить ↻</button></div><div id="history-list" class="history-empty">Ваши генерации появятся здесь.</div></section>
+</section>
+
+<section class="app-page" data-page="engine" aria-labelledby="page-title-engine" hidden>
+<div class="page-heading"><div><h1 id="page-title-engine" data-page-heading tabindex="-1">Локальный движок</h1><p class="subtitle">Состояние моделей, загрузки весов и среды для генерации.</p></div></div>
+<section class="panel engine-panel" id="engine"><div class="panel-heading"><h2><span class="number">03</span> Движок</h2><span class="tiny-label">LOCAL AI</span></div><div class="engine-main"><div class="engine-icon">✧</div><div><strong id="engine-name">MiniMax H3</strong><p id="engine-stage">Получаем состояние установки…</p></div><b id="download-percent">—</b></div><div class="progress-track"><div id="model-progress"></div></div><div class="engine-facts"><span id="download-size">Веса: проверка</span><span id="runtime-state">Среда: проверка</span><span id="validation-state">Генерация: не проверена</span></div><p><a href="/api-docs" target="_blank" rel="noopener">API и Python SDK для своих программ ↗</a></p><details><summary>Расположение файлов и подробности</summary><code id="model-path"></code><p id="engine-detail"></p></details></section>
+</section>
+
+<section class="app-page" data-page="settings" aria-labelledby="page-title-settings" hidden>
+<div class="page-heading"><div><h1 id="page-title-settings" data-page-heading tabindex="-1">Параметры</h1><p class="subtitle">Ресурсы компьютера, Turbo и размещение модели в памяти.</p></div></div>
+<section class="panel account-panel" aria-labelledby="account-title">
+<h2 id="account-title">Аккаунт VFX Studio</h2>
+<p id="account-details">Проверяем подключение…</p>
+<form id="account-form" class="account-form">
+<label>Email<input id="account-email" type="email" autocomplete="username" required maxlength="254"></label>
+<label>Пароль<input id="account-password" type="password" autocomplete="current-password" required maxlength="256"></label>
+<button class="primary" type="submit">Подключить аккаунт</button>
+</form>
+<div class="account-actions"><button id="account-logout" class="quiet" type="button" hidden>Отключить аккаунт</button><a id="account-site" href="http://127.0.0.1:8085/#/account" target="_blank" rel="noopener noreferrer">Открыть сайт VFX Studio ↗</a></div>
+<p id="account-message" role="status" aria-live="polite"></p>
+<p class="muted">Сервер: <span id="account-server"></span>. Пароль не сохраняется. Локальная генерация доступна без аккаунта.</p>
+</section>
+<section class="panel model-memory-panel" id="model-memory-settings" aria-labelledby="model-memory-title">
+<div class="panel-heading"><h2 id="model-memory-title">Память модели</h2><span class="tiny-label">GPU / CPU</span></div>
+<div class="resources-body">
+<label class="model-offload-toggle" for="cpu_offload"><input id="cpu_offload" type="checkbox" checked disabled aria-describedby="cpu-offload-note cpu-offload-warning"><span><strong>Переносить модель с GPU в RAM между операциями</strong><small>CPU offload · включён по умолчанию</small></span></label>
+<p class="model-offload-note" id="cpu-offload-note">Снижает расход VRAM: компоненты модели переходят в RAM, когда не используются. Генерация может занять больше времени. Применяется к следующему запуску; поддержка зависит от выбранной модели.</p>
+<p class="model-offload-warning" id="cpu-offload-warning" role="status" hidden>Разгрузка GPU на CPU отключена. Модель будет занимать существенно больше VRAM; для запуска может потребоваться видеокарта с большей памятью.</p>
+</div>
+</section>
+<section class="panel resources-panel" id="resources" aria-labelledby="resources-title">
+<div class="panel-heading"><h2 id="resources-title">Ресурсы AI-генерации</h2><button class="quiet" type="button" id="resources-refresh">Обновить ↻</button></div>
+<div class="resources-body">
+<p class="resources-system" id="resources-system">Получаем информацию о RAM и процессоре…</p>
+<form id="resources-form">
+<div class="resources-grid">
+<div class="resource-field"><label for="resource-ram">Предел RAM процесса, ГБ</label><input id="resource-ram" type="number" min="0" step="any" value="0" disabled aria-describedby="resource-ram-note"><p id="resource-ram-note">0 — без ограничения; минимум 0,125 ГБ.</p></div>
+<div class="resource-field resource-cpu"><label for="resource-cpu-percent">Максимальная загрузка CPU</label><div class="resource-percent-controls"><input id="resource-cpu-percent" type="range" min="1" max="100" step="1" value="100" disabled aria-label="Максимальная загрузка CPU, процентов"><div class="resource-percent-input"><input id="resource-cpu-number" type="number" min="1" max="100" step="1" value="100" disabled aria-label="Максимальная загрузка CPU, процентов"><span aria-hidden="true">%</span></div></div><p id="resource-cpu-note">Верхняя граница нагрузки, а не заданная постоянная загрузка.</p></div>
+<div class="resource-field"><label for="resource-cpu-threads">Вычислительные потоки CPU</label><input id="resource-cpu-threads" type="number" min="0" step="1" value="0" disabled aria-describedby="resource-threads-note"><label class="resource-check" for="resource-all-cores"><input id="resource-all-cores" type="checkbox" checked disabled> Все доступные ядра</label><p id="resource-threads-note">0 — все доступные логические ядра.</p></div>
+</div>
+<div class="resource-turbo">
+<label class="resource-turbo-toggle" for="resource-turbo-enabled"><input id="resource-turbo-enabled" type="checkbox" disabled aria-describedby="resource-turbo-note"><span><strong>Turbo · все ядра для генерации</strong><small>Автоматически регулировать нагрузку во время генерации</small></span></label>
+<p id="resource-turbo-note">Turbo включает все ядра, максимум CPU 100% и RAM без фиксированного лимита. Нагрузка регулируется по состоянию ПК, RAM используется с запасом для системы. GPU работает без искусственного ограничения; фактическая загрузка зависит от этапа генерации.</p>
+<div class="resource-turbo-grid">
+<div class="resource-field"><label for="resource-turbo-target">Целевая загрузка всего ПК, %</label><input id="resource-turbo-target" type="number" min="10" max="99" step="1" value="95" disabled aria-describedby="resource-turbo-target-note"><p id="resource-turbo-target-note">От 10 до 99%. Выбранный выше максимум CPU остаётся ограничением для генератора.</p></div>
+<div class="resource-field"><label for="resource-turbo-reserve">Запас памяти для системы, ГБ</label><input id="resource-turbo-reserve" type="number" min="0.5" step="any" value="2" disabled aria-describedby="resource-turbo-reserve-note"><p id="resource-turbo-reserve-note">Минимум 0,5 ГБ. При нехватке свободной RAM или памяти с файлом подкачки Turbo снижает нагрузку.</p></div>
+</div>
+<div class="resource-turbo-telemetry" id="resource-turbo-telemetry" aria-live="polite" aria-atomic="true"><strong id="resource-turbo-state">Turbo выключен</strong><p id="resource-turbo-metrics"></p><p id="resource-turbo-gpus"></p><p id="resource-turbo-reason">Включите Turbo и сохраните настройки для следующей генерации.</p></div>
+</div>
+<div class="resources-explanation"><p id="resource-memory-explanation">Предел RAM относится к физической памяти AI-процесса, без окна приложения и системного кэша. Данные могут перейти в файл подкачки; размер модели и расход VRAM от этого не уменьшаются.</p><p>Процент CPU задаёт верхнюю границу для AI-процесса и его дочерних процессов. Все ядра доступны для параллельных операций; фактическая загрузка зависит от этапа генерации, работы GPU и чтения файлов.</p><p id="resources-apply-note">Настройки применяются к следующему запуску или продолжению AI-генерации.</p></div>
+<div class="resources-actions"><button class="quiet" type="button" id="resources-all" disabled>Все ядра · CPU 100%</button><button class="primary" type="submit" id="resources-save" disabled>Сохранить настройки</button></div>
+<p class="resources-status" id="resources-status" role="status" aria-live="polite"></p><p class="inline-error" id="resources-error" role="alert" hidden></p>
+</form>
+</div>
+</section>
+</section>
+<section class="app-page" data-page="help" hidden>
+<div class="page-heading"><div><h1 data-page-heading tabindex="-1">VFX Studio</h1><p class="subtitle">Open-source AI video creation.</p></div></div>
+<section class="panel studio-help"><h2>Building tools for creators, powered by open-source AI.</h2>
+<p>Импортируйте исходное видео, маску и карту глубины или контуры. В разделе генерации готовые части можно смотреть и отправлять в монтаж, пока остальные ещё рассчитываются.</p>
+<p>В монтажном редакторе добавляйте несколько клипов, перемещайте их по дорожкам, подрезайте края, разделяйте на позиции курсора и экспортируйте результат в MP4.</p>
+<div class="support-card"><h2>Помогите VFX Studio развиваться</h2><p>Если инструменты помогают вам создавать, поддержите разработку. Ваша поддержка помогает улучшать модели, монтаж и интеграцию с Blender.</p><a href="https://patreon.com/GrishaManukian" target="_blank" rel="noopener noreferrer">Поддержать на Patreon ↗</a></div>
+</section></section>
+</main>
+<footer><span>VFX Studio <small>PREVIEW</small></span><span>Творческий контроль. Прямая генерация.</span></footer>
+</div>
+<div id="toast" hidden role="status"></div>
+<script src="sizing.js"></script>
+<script src="navigation.js"></script>
+<script src="client.js"></script>
+<script src="editor.js"></script>
+<script src="blender.js"></script>
+<script src="tracking.js"></script>
+<script src="resources.js"></script>
+<script src="account.js"></script>
+<script src="file-interactions.js"></script><script src="generation-timeline.js"></script><script src="nle.js"></script>
+</body>
+</html>

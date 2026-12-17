@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "data_dir": "D:/AI/VFXStudio",
+  "python": "D:/AI/VFXH3Runtime/Scripts/python.exe",
+  "resources": {
+    "ram_limit_gb": 0,
+    "cpu_percent": 100,
+    "cpu_threads": 0,
+    "turbo_enabled": false,
+    "turbo_reserve_gb": 2,
+    "turbo_cpu_target": 95
+  },
+  "default_backend": "h3-local",
+  "backends": {
+    "h3-local": {
+      "provider": "minimax_h3",
+      "config": {
+        "model_dir": "D:/AI/Models/MiniMax-H3",
+        "control_checkpoint": "D:/AI/Models/MiniMax-H3-Fun-Controlnet-Union-2.0/MiniMax-H3-Fun-Controlnet-Union-2.0.safetensors",
+        "dtype": "bfloat16",
+        "cpu_offload": true,
+        "offload_mode": "model_group_offload",
+        "chunk_frames": 226,
+        "control_strength": 0.8,
+        "control_end": 0.6
+      }
+    }
+  },
+  "environment": {
+    "HF_HOME": "D:/AI/Cache/huggingface",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TEMP": "D:/AI/Temp",
+    "TMP": "D:/AI/Temp"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "request": {
+    "backend": "vace-local",
+    "prompt": "A still forest in soft daylight",
+    "width": 272,
+    "height": 480,
+    "frames": 5,
+    "fps": 16,
+    "steps": 1,
+    "guidance": 1.0,
+    "seed": 42,
+    "options": {
+      "dtype": "float16"
+    },
+    "inputs": {
+      "source": "D:\\Документы\\Codex\\2026-09-19\\new-chat\\work\\portrait-270x480.mp4"
+    }
+  },
+  "backend": {
+    "provider": "vace_skyreels",
+    "config": {
+      "checkpoint": "D:/AI/Models/VACE_Skyreels_V3_R2V_Merge/wan-14B_vace_skyreels_v3_R2V_fp16_v1.safetensors",
+      "components": "D:/AI/Models/Wan2.1-VACE-14B-Diffusers",
+      "dtype": "float16",
+      "cpu_offload": true,
+      "offload_mode": "sequential"
+    }
+  },
+  "result_backend": "vace_skyreels",
+  "seed": 42
+}

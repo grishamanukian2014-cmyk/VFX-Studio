@@ -1,0 +1,121 @@
+{
+  "pages": [
+    "studio",
+    "edges",
+    "editor",
+    "blender",
+    "tracking",
+    "history",
+    "engine"
+  ],
+  "viewportChecks": [
+    {
+      "width": 1400,
+      "page": "studio"
+    },
+    {
+      "width": 1400,
+      "page": "edges"
+    },
+    {
+      "width": 1400,
+      "page": "editor"
+    },
+    {
+      "width": 1400,
+      "page": "blender"
+    },
+    {
+      "width": 1400,
+      "page": "tracking"
+    },
+    {
+      "width": 1400,
+      "page": "history"
+    },
+    {
+      "width": 1400,
+      "page": "engine"
+    },
+    {
+      "width": 900,
+      "page": "studio"
+    },
+    {
+      "width": 900,
+      "page": "edges"
+    },
+    {
+      "width": 900,
+      "page": "editor"
+    },
+    {
+      "width": 900,
+      "page": "blender"
+    },
+    {
+      "width": 900,
+      "page": "tracking"
+    },
+    {
+      "width": 900,
+      "page": "history"
+    },
+    {
+      "width": 900,
+      "page": "engine"
+    },
+    {
+      "width": 390,
+      "page": "studio"
+    },
+    {
+      "width": 390,
+      "page": "edges"
+    },
+    {
+      "width": 390,
+      "page": "editor"
+    },
+    {
+      "width": 390,
+      "page": "blender"
+    },
+    {
+      "width": 390,
+      "page": "tracking"
+    },
+    {
+      "width": 390,
+      "page": "history"
+    },
+    {
+      "width": 390,
+      "page": "engine"
+    }
+  ],
+  "inputPreserved": true,
+  "historyWorks": true,
+  "transfers": [
+    "real Canny export -> generation",
+    "real FFmpeg export -> generation",
+    "tracking attachment survives navigation, hidden playback paused"
+  ],
+  "pageErrors": [],
+  "date": "2026-10-03",
+  "app_version": "0.4.0",
+  "python_unit_tests": 78,
+  "packaged": {
+    "exe_version": "0.4.0",
+    "api_version": "0.4.0",
+    "served_files_match_source": [
+      "index.html",
+      "navigation.js",
+      "navigation.css",
+      "client.js",
+      "editor.js",
+      "blender.js",
+      "tracking.js"
+    ]
+  }
+}

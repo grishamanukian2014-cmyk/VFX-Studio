@@ -1,0 +1,40 @@
+{
+  "blender": "5.0.1",
+  "registration": true,
+  "exports": [
+    {
+      "role": "source",
+      "asset": {
+        "id": "86005088d4c1471392cfbdffc29bab46",
+        "role": "source",
+        "name": "Scene_1d9156e4465f.mp4",
+        "width": 64,
+        "height": 48,
+        "fps": 24.0,
+        "frames": 2,
+        "duration": 0.08333333333333333,
+        "url": "/api/v1/assets/86005088d4c1471392cfbdffc29bab46",
+        "thumbnail": "/api/v1/assets/86005088d4c1471392cfbdffc29bab46/thumbnail"
+      },
+      "preview": "/api/v1/integrations/blender/sessions/6c5a8c091bae463489afd2f508c3459b/preview?v=9",
+      "settings_restored": true
+    },
+    {
+      "role": "end_frame",
+      "asset": {
+        "id": "4642b37d5d744474b64a704e146bf102",
+        "role": "end_frame",
+        "name": "Scene_86baec7dec1f.png",
+        "width": 64,
+        "height": 48,
+        "url": "/api/v1/assets/4642b37d5d744474b64a704e146bf102",
+        "thumbnail": "/api/v1/assets/4642b37d5d744474b64a704e146bf102/thumbnail"
+      },
+      "preview": "/api/v1/integrations/blender/sessions/32114fb5222e4247aa815b8b29e620b2/preview?v=15",
+      "settings_restored": true
+    }
+  ],
+  "cancelled_export_rejects_existing_file": true,
+  "late_connected_preserves_error": true,
+  "export_directory": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\blender-live-build\\blender-exe-export"
+}

@@ -1,0 +1,11 @@
+# HTTP/accounts/billing/paid desktop verification (no GUI dependency).
+fastapi==0.141.1
+uvicorn==0.53.0
+python-multipart==0.0.32
+cryptography==48.0.1
+psutil==7.2.2
+# Compatible with requirements-inference.txt; do not also install requirements-studio.txt.
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+imageio-ffmpeg==0.6.0
+Pillow==11.3.0

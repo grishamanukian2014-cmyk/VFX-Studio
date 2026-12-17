@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VFX Studio · API</title><style>
+:root{color-scheme:light;font:16px/1.65 system-ui,sans-serif;color:#28233b;background:#f7f6fb}*{box-sizing:border-box}body{max-width:1080px;margin:0 auto;padding:42px 24px 90px}header{border-bottom:1px solid #ded8e9;padding-bottom:25px}a{color:#6440bc}h1{font-size:36px;line-height:1.2}h2{margin-top:42px;font-size:23px}p{max-width:850px}code{font-family:Consolas,monospace;font-size:.88em}pre{overflow:auto;background:#fff;border:1px solid #ded8e9;border-radius:12px;padding:22px;line-height:1.6}table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:12px 14px;border-bottom:1px solid #e6e0ef;text-align:left;vertical-align:top}th{font-size:13px;color:#766587}.muted{color:#766b83}.links{display:flex;gap:24px;flex-wrap:wrap}.pill{display:inline-block;border:1px solid #d8caef;border-radius:30px;padding:3px 13px;color:#6942b2;font-size:13px}.table-wrap{overflow:auto}@media(max-width:600px){body{padding:24px 18px}h1{font-size:29px}td,th{padding:9px;font-size:13px}}
+</style></head><body><header><span class="pill">Desktop API v1 · VFX Studio 2.1</span><h1>Подключите генерацию к своей программе</h1><p>Один адрес движка, управляемые файлы и асинхронные задания. Python-клиент берёт на себя загрузку, ожидание и скачивание; HTTP API доступен из любого языка.</p><div class="links"><a href="/">В приложение</a><a href="/openapi.json">OpenAPI JSON</a><a href="/api/v1/info">Информация о подключении</a></div></header>
+<h2>1. Запустите настольное приложение</h2><p>Обычно движок доступен по <code>http://127.0.0.1:7866</code>. Если порт занят, используйте адрес выбранного экземпляра. В платной редакции сначала активируйте лицензию в приложении; API возвращает <code>402 license_required</code> до активации.</p><p>Для собственного процесса можно запустить <code>VFX Studio Desktop.exe --server --port 7866</code>. Если установлен <code>VFX_API_TOKEN</code>, передавайте <code>Authorization: Bearer …</code> в каждом API-запросе. Не передавайте токен в URL.</p>
+<h2>2. Подключите Python-клиент</h2><p>Папка <code>sdk</code> поставляется рядом с EXE. Клиент не требует сторонних библиотек.</p><pre><code>pip install ./sdk
+
+from vfx_studio import VFXClient
+
+client = VFXClient("http://127.0.0.1:7866")
+source = client.upload("shot.mp4", role="source")
+job = client.generate(
+    "A cinematic scene in soft evening light",
+    source=source,
+    steps=20,
+)
+finished = client.wait(job, timeout=7200)
+client.download(finished, "result.mp4")</code></pre><p>Размер и продолжительность по умолчанию берутся из исходного видео. Для depth или edges загрузите файл с соответствующей ролью и используйте <code>depth=asset</code> либо <code>edges=asset</code>. Генератор принимает один выбранный видеопоток управления; изображения-референсы передаются отдельно.</p>
+<h2>3. Или используйте HTTP</h2><pre><code>curl -F "role=source" -F "file=@shot.mp4" \
+  http://127.0.0.1:7866/api/v1/assets
+
+# Подставьте id, полученный при загрузке.
+curl -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-shot-0001" \
+  -d '{"prompt":"A cinematic scene","inputs":{"source":"ASSET_ID"},"steps":20}' \
+  http://127.0.0.1:7866/api/v1/jobs</code></pre><p>Создание возвращает <code>202</code> и задание с <code>id</code>. Повтор того же тела с тем же <code>Idempotency-Key</code> возвращает прежнее задание. Другой запрос с тем же ключом возвращает <code>409 idempotency_conflict</code>.</p>
+<h2>Основные методы</h2><div class="table-wrap"><table><thead><tr><th>Метод</th><th>Адрес</th><th>Назначение</th></tr></thead><tbody>
+<tr><td>GET</td><td><code>/api/v1/info</code></td><td>Версия, способы подключения, ссылки на документацию</td></tr>
+<tr><td>GET</td><td><code>/api/v1/backends</code></td><td>Модели и готовность файлов/runtime</td></tr>
+<tr><td>POST</td><td><code>/api/v1/assets</code></td><td>Multipart: <code>role</code> + <code>file</code>; возвращает ID материала</td></tr>
+<tr><td>POST</td><td><code>/api/v1/jobs</code></td><td>Создать задание; JSON, ответ 202</td></tr>
+<tr><td>GET</td><td><code>/api/v1/jobs/{id}</code></td><td>Состояние, этап, прогресс и позиция в очереди</td></tr>
+<tr><td>GET</td><td><code>/api/v1/jobs</code></td><td>История заданий</td></tr>
+<tr><td>GET</td><td><code>/api/v1/queue</code></td><td>Состояние очереди и процессов</td></tr>
+<tr><td>POST</td><td><code>/api/v1/jobs/{id}/cancel</code></td><td>Отменить только это задание</td></tr>
+<tr><td>POST</td><td><code>/api/v1/jobs/{id}/resume</code></td><td>Продолжить остановленное задание после проверки сохранения</td></tr>
+<tr><td>GET</td><td><code>/api/v1/jobs/{id}/result</code></td><td>Скачать готовый MP4</td></tr>
+</tbody></table></div>
+<h2>Поля задания и ошибки</h2><p>Состояния: <code>queued → running → completed</code>; также <code>failed</code> и <code>cancelled</code>. <code>progress</code> может быть <code>null</code> при загрузке модели. <code>queue_position</code> — место ожидания, не оценка времени. Результат готов только после <code>completed</code>.</p><pre><code>{
+  "detail": "…",
+  "error": {
+    "code": "queue_full",
+    "message": "…"
+  }
+}</code></pre><p><code>400</code> — некорректный запрос; <code>401</code> — нужен API-токен; <code>402</code> — нужна лицензия; <code>404</code> — объект не найден; <code>409</code> — конфликт/ролик ещё не готов; <code>410</code> — файл удалён; <code>422</code> — ошибки полей; <code>429</code> — очередь заполнена. Для <code>422</code> поле <code>detail</code> содержит список ошибок.</p><p class="muted">Этот API управляет вашим локальным движком. Облачный сайт использует отдельный API с аккаунтами, квотами и оплатой.</p></body></html>

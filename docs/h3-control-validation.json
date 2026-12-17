@@ -1,0 +1,8 @@
+{
+  "header_bytes": 16048,
+  "tensor_count": 144,
+  "expected_control_keys": 144,
+  "missing": [],
+  "unexpected": [],
+  "mismatched": []
+}

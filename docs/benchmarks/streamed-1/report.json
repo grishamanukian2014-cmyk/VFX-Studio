@@ -1,0 +1,162 @@
+{
+  "started": 1790615062.9962084,
+  "status": "completed",
+  "events": [
+    {
+      "type": "start",
+      "elapsed": 0.0009469985961914062,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "resolution",
+      "width": 272,
+      "height": 480,
+      "elapsed": 0.18837475776672363,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Подготовка материалов",
+      "elapsed": 0.19349169731140137,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Загрузка модели",
+      "elapsed": 0.2137923240661621,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Загрузка трансформера на CPU",
+      "component": "transformer",
+      "offload": "sequential",
+      "elapsed": 7.567485809326172,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Загрузка VAE на CPU",
+      "component": "vae",
+      "elapsed": 7.75207257270813,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Загрузка UMT5 на CPU (BF16)",
+      "component": "text_encoder",
+      "elapsed": 8.397433519363403,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Модель загружена; готова к inference",
+      "elapsed": 11.227969408035278,
+      "allocated": 524288,
+      "reserved": 2097152,
+      "peak_allocated": 524288,
+      "peak_reserved": 2097152
+    },
+    {
+      "type": "stage",
+      "stage": "Inference: кодирование, denoising и декодирование",
+      "elapsed": 11.251120567321777,
+      "allocated": 524288,
+      "reserved": 2097152,
+      "peak_allocated": 524288,
+      "peak_reserved": 2097152
+    },
+    {
+      "type": "stage",
+      "stage": "Вычисления: text_encoder",
+      "component": "text_encoder",
+      "elapsed": 11.343015432357788,
+      "allocated": 524800,
+      "reserved": 2097152,
+      "peak_allocated": 524800,
+      "peak_reserved": 2097152
+    },
+    {
+      "type": "stage",
+      "stage": "Завершено: text_encoder",
+      "component": "text_encoder",
+      "elapsed": 249.76190495491028,
+      "allocated": 524800,
+      "reserved": 2097152,
+      "peak_allocated": 524800,
+      "peak_reserved": 2097152
+    },
+    {
+      "type": "stage",
+      "stage": "Вычисления: transformer",
+      "component": "transformer",
+      "elapsed": 258.17144989967346,
+      "allocated": 7396352,
+      "reserved": 50331648,
+      "peak_allocated": 83403264,
+      "peak_reserved": 106954752
+    },
+    {
+      "type": "stage",
+      "stage": "Завершено: transformer",
+      "component": "transformer",
+      "elapsed": 576.7829763889313,
+      "allocated": 15981568,
+      "reserved": 77594624,
+      "peak_allocated": 342428672,
+      "peak_reserved": 465567744
+    },
+    {
+      "type": "progress",
+      "step": 1,
+      "total": 1,
+      "elapsed": 576.9308085441589,
+      "allocated": 16242688,
+      "reserved": 77594624,
+      "peak_allocated": 342428672,
+      "peak_reserved": 465567744
+    },
+    {
+      "type": "stage",
+      "stage": "Сохранение видео",
+      "elapsed": 582.052164554596,
+      "allocated": 9305600,
+      "reserved": 98566144,
+      "peak_allocated": 342428672,
+      "peak_reserved": 465567744
+    },
+    {
+      "type": "finished",
+      "elapsed": 584.1528828144073,
+      "allocated": 8519680,
+      "reserved": 20971520,
+      "peak_allocated": 342428672,
+      "peak_reserved": 465567744
+    }
+  ],
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "torch": "2.8.0+cu128",
+  "frames": 1,
+  "steps": 1
+}

@@ -1,0 +1,154 @@
+{
+  "date": "2026-10-04",
+  "application_version": "0.5.0",
+  "status": "passed",
+  "native_weights": {
+    "gpu": "NVIDIA GeForce GTX 1650",
+    "prompt": "A still forest in soft daylight",
+    "width": 32,
+    "height": 32,
+    "frames": 1,
+    "steps": 2,
+    "guidance": 1,
+    "seed": 42,
+    "dtype": "float16",
+    "offload_mode": "sequential",
+    "interruption_after_step": 1,
+    "saved_steps_before_resume": 1,
+    "transformer_calls_by_attempt": {
+      "interrupt": 1,
+      "resume": 1
+    },
+    "final_saved_step": 2,
+    "final_result": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\resume-validation\\native\\result.mp4",
+    "decoded_shape": [
+      32,
+      32,
+      3
+    ],
+    "peak_allocated_bytes": 329677824,
+    "peak_reserved_bytes": 444596224,
+    "peak_allocated_mib": 314.4052734375,
+    "peak_reserved_mib": 424.0,
+    "total_seconds": 697.3947134017944,
+    "runtime": {
+      "accelerate": "1.11.0",
+      "cuda": "12.8",
+      "cudnn": 91002,
+      "diffusers": "0.35.1",
+      "executable": "D:\\AI\\VFXRuntime\\Scripts\\python.exe",
+      "hardware": {
+        "capability": [
+          7,
+          5
+        ],
+        "device": "cuda:0",
+        "name": "NVIDIA GeForce GTX 1650"
+      },
+      "python": "3.13.12",
+      "safetensors": "0.6.2",
+      "torch": "2.8.0+cu128",
+      "transformer_dtype": "torch.float16",
+      "vae_dtype": "torch.float32",
+      "vae_tiling": {
+        "tile_sample_min_height": 128,
+        "tile_sample_min_width": 128,
+        "tile_sample_stride_height": 96,
+        "tile_sample_stride_width": 96,
+        "use_slicing": true,
+        "use_tiling": true
+      }
+    },
+    "scheduler_class": "UniPCMultistepScheduler",
+    "scheduler_config": {
+      "_class_name": "UniPCMultistepScheduler",
+      "_diffusers_version": "0.34.0.dev0",
+      "_use_default_values": [
+        "time_shift_type",
+        "use_dynamic_shifting"
+      ],
+      "beta_end": 0.02,
+      "beta_schedule": "linear",
+      "beta_start": 0.0001,
+      "disable_corrector": [],
+      "dynamic_thresholding_ratio": 0.995,
+      "final_sigmas_type": "zero",
+      "flow_shift": 3.0,
+      "lower_order_final": true,
+      "num_train_timesteps": 1000,
+      "predict_x0": true,
+      "prediction_type": "flow_prediction",
+      "rescale_betas_zero_snr": false,
+      "sample_max_value": 1.0,
+      "solver_order": 2,
+      "solver_p": null,
+      "solver_type": "bh2",
+      "steps_offset": 0,
+      "thresholding": false,
+      "time_shift_type": "exponential",
+      "timestep_spacing": "linspace",
+      "trained_betas": null,
+      "use_beta_sigmas": false,
+      "use_dynamic_shifting": false,
+      "use_exponential_sigmas": false,
+      "use_flow_sigmas": true,
+      "use_karras_sigmas": false
+    },
+    "evidence": "generation-resume-native.json",
+    "scope": "Functional recovery smoke only; no video-quality certification"
+  },
+  "studio_tests": {
+    "total": 106,
+    "passed": 98,
+    "skipped_ml_tests": 8
+  },
+  "native_scheduler_tests": {
+    "passed": 8,
+    "all_30_boundaries_bit_exact_cpu": true,
+    "native_tiny_transformer_cfg_and_decode_only": true
+  },
+  "job_resume_tests_after_final_validation_change": {
+    "passed": 12
+  },
+  "encode_only": {
+    "passed": true,
+    "torch_imported": false,
+    "frame_count": 1
+  },
+  "javascript": {
+    "resume_ui": "passed",
+    "navigation": "passed",
+    "blender_import": "passed",
+    "blender_live_ui": "passed",
+    "tracking_ui": "passed",
+    "sizing": "passed"
+  },
+  "packaged_browser": {
+    "exe_version": "0.5.0",
+    "openapi_version": "0.5.0",
+    "resume": {
+      "httpResume": 202,
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "originalSeed": 42,
+      "savedSteps": 1,
+      "projectPreserved": true,
+      "workerFailureExpected": true,
+      "errors": []
+    },
+    "page_checks": 21,
+    "page_errors": [],
+    "input_preserved": true,
+    "browser_history": true,
+    "transfers": [
+      "real Canny export -> generation",
+      "real FFmpeg export -> generation",
+      "tracking attachment survives navigation, hidden playback paused"
+    ],
+    "isolated_non_ml_worker_failure_was_expected": true
+  },
+  "unknown": [
+    "Long video quality",
+    "Power-loss filesystem durability",
+    "Moving denoising checkpoints between different computers"
+  ]
+}

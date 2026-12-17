@@ -1,0 +1,38 @@
+{
+  "blender": "5.0.1",
+  "registration": true,
+  "exports": [
+    {
+      "role": "source",
+      "asset": {
+        "id": "b1e09df2f00d461b9d56ef1b68bc000d",
+        "role": "source",
+        "name": "Scene_b4a253f824a4.mp4",
+        "width": 64,
+        "height": 48,
+        "fps": 24.0,
+        "frames": 2,
+        "duration": 0.08333333333333333,
+        "url": "/api/v1/assets/b1e09df2f00d461b9d56ef1b68bc000d",
+        "thumbnail": "/api/v1/assets/b1e09df2f00d461b9d56ef1b68bc000d/thumbnail"
+      },
+      "preview": "/api/v1/integrations/blender/sessions/02c73e22415d4d37b342e8e2c7ded5ed/preview?v=26",
+      "settings_restored": true
+    },
+    {
+      "role": "end_frame",
+      "asset": {
+        "id": "413c2485663749cea8b1d17f78417024",
+        "role": "end_frame",
+        "name": "Scene_eec3051c8098.png",
+        "width": 64,
+        "height": 48,
+        "url": "/api/v1/assets/413c2485663749cea8b1d17f78417024",
+        "thumbnail": "/api/v1/assets/413c2485663749cea8b1d17f78417024/thumbnail"
+      },
+      "preview": "/api/v1/integrations/blender/sessions/7800a4b8c667420d8b3948a04e89e344/preview?v=32",
+      "settings_restored": true
+    }
+  ],
+  "cancelled_export_rejects_existing_file": true
+}

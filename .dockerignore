@@ -1,0 +1,15 @@
+dist
+build
+.git
+**/__pycache__
+**/*.pyc
+data
+cache
+work
+deploy/.env
+deploy/secrets
+deploy/releases
+**/*.safetensors
+**/*.gguf
+**/*.pem
+**/*.key

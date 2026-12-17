@@ -1,0 +1,11 @@
+/* Use the supplied artwork unchanged; hide only its large outer margins in UI. */
+.logo-crop{position:relative;display:block;overflow:hidden;background:#000;border-radius:6px;flex:none}
+.logo-crop img{position:absolute;width:180%;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
+.monogram.logo-crop{width:46px;height:34px;margin:22px 0 16px}
+.brand{gap:12px;letter-spacing:0}
+.brand .brand-logo{width:110px;height:52px}
+.brand .brand-name{font-size:16px;color:var(--text);font-weight:600;white-space:nowrap}
+.aperture.logo-crop{width:200px;height:94px;margin:0 auto 18px}
+.end-reference{margin-top:12px}
+@media(max-width:1100px){.brand .brand-logo{width:80px;height:40px}.header-right{gap:10px}.brand small{display:none}}
+@media(max-width:650px){header{height:auto;min-height:74px;flex-wrap:wrap;gap:10px;padding:12px 18px}.brand .brand-name{font-size:14px}.header-right{flex-wrap:wrap}.aperture.logo-crop{width:160px;height:75px}}

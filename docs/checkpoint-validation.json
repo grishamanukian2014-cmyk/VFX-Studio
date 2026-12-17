@@ -1,0 +1,33 @@
+{
+  "torch": "2.8.0+cu128",
+  "diffusers": "0.35.1",
+  "checkpoints": [
+    {
+      "path": "D:\\AI\\Models\\VACE_Skyreels_V3_R2V_Merge\\wan-14B_vace_skyreels_v3_R2V_e4m3fn_v1.safetensors",
+      "file_bytes": 17344681528,
+      "tensors": 1331,
+      "exact_keys_and_shapes_match": true,
+      "missing": [],
+      "unexpected": [],
+      "shape_mismatch": []
+    },
+    {
+      "path": "D:\\AI\\Models\\VACE_Skyreels_V3_R2V_Merge\\wan-14B_vace_skyreels_v3_R2V_fp16_v1.safetensors",
+      "file_bytes": 34679965944,
+      "tensors": 1331,
+      "exact_keys_and_shapes_match": true,
+      "missing": [],
+      "unexpected": [],
+      "shape_mismatch": []
+    }
+  ],
+  "parameters": 17337592896,
+  "fp16_parameter_bytes_lower_bound": 34675185792,
+  "cuda_available": true,
+  "inference_test": "NOT_RUN",
+  "quality": "UNKNOWN",
+  "note": "Structural compatibility only. No full weight load, sampling or quality test.",
+  "device": "NVIDIA GeForce GTX 1650",
+  "vram_total_bytes": 4294639616,
+  "bf16_supported": true
+}

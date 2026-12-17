@@ -1,0 +1,21 @@
+{
+  "blender": "5.0.1",
+  "frames": [
+    {
+      "frame": 1,
+      "hash": "2de3eeb8bcb7bb487eeac12834474613631fb2826156038846d46ce84c72089f",
+      "kind": "viewport"
+    },
+    {
+      "frame": 2,
+      "hash": "267a2da4fbca4027f5371fa63b79fd2051062fc75f594ad672e5fdd865a8a6ec",
+      "kind": "viewport"
+    },
+    {
+      "frame": 3,
+      "hash": "174b8f9f0ad85b0896b054e3bda5aa10997e2722a70d8628be572100466b82b5",
+      "kind": "viewport"
+    }
+  ],
+  "unregistered": true
+}

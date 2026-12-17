@@ -1,0 +1,66 @@
+{
+  "started": 1790614705.2227619,
+  "status": "failed",
+  "events": [
+    {
+      "type": "start",
+      "elapsed": 0.003531217575073242,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "resolution",
+      "width": 272,
+      "height": 480,
+      "elapsed": 0.871483325958252,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Подготовка материалов",
+      "elapsed": 0.918327808380127,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Загрузка модели",
+      "elapsed": 1.027573585510254,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "error",
+      "message": "Недостаточно свободной VRAM для текущего режима загрузки: только параметры трансформера требуют 32.3 ГиБ, свободно 3.2 ГиБ. Нужен GPU с большей памятью или отдельная проверенная реализация поблочной выгрузки. FP8-файл в этом адаптере преобразуется в выбранный dtype и не уменьшает эту границу.",
+      "elapsed": 11.559247016906738,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "finished",
+      "elapsed": 11.561208963394165,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    }
+  ],
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "torch": "2.8.0+cu128",
+  "frames": 1,
+  "steps": 1,
+  "error": "Недостаточно свободной VRAM для текущего режима загрузки: только параметры трансформера требуют 32.3 ГиБ, свободно 3.2 ГиБ. Нужен GPU с большей памятью или отдельная проверенная реализация поблочной выгрузки. FP8-файл в этом адаптере преобразуется в выбранный dtype и не уменьшает эту границу.",
+  "exception": "RuntimeError",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\src\\probe_inference.py\", line 44, in main\n    VFXEngine(create_registry()).generate(spec, backend, args.output_dir/'result.mp4', record)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\src\\core\\engine.py\", line 39, in generate\n    adapter.load()\n    ~~~~~~~~~~~~^^\n  File \"C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\src\\models\\vace_skyreels\\adapter.py\", line 64, in load\n    raise RuntimeError(f'Недостаточно свободной VRAM для текущего режима загрузки: только параметры '\n    ...<2 lines>...\n        'FP8-файл в этом адаптере преобразуется в выбранный dtype и не уменьшает эту границу.')\nRuntimeError: Недостаточно свободной VRAM для текущего режима загрузки: только параметры трансформера требуют 32.3 ГиБ, свободно 3.2 ГиБ. Нужен GPU с большей памятью или отдельная проверенная реализация поблочной выгрузки. FP8-файл в этом адаптере преобразуется в выбранный dtype и не уменьшает эту границу.\n"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "decoded_frames": 5,
+  "fps": 16.0,
+  "dimensions": [
+    272,
+    480
+  ],
+  "pixel_min": 0,
+  "pixel_max": 198,
+  "pixel_std": 43.68765336454989,
+  "elapsed_seconds": 396.8087737560272,
+  "peak_allocated_MiB": 344.21435546875,
+  "peak_reserved_MiB": 554.0,
+  "peak_resident_GiB": 10.600692749023438,
+  "peak_private_commit_GiB": 17.150962829589844,
+  "maximum_sampled_board_usage_MiB": 1951.47265625
+}

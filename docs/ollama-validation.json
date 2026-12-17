@@ -1,0 +1,1613 @@
+{
+  "client_date": "2026-11-03",
+  "generated_utc": "2026-11-03T16:43:56.895581+00:00",
+  "status": "passed_coordinator_validation",
+  "prompt_version": "director-2.4",
+  "scope": "Frozen Windows EXE in --server mode, actual local Ollama and CPU preparation. Desktop-window visual QA is not certified here.",
+  "python_suite": {
+    "status": "passed",
+    "run": 354,
+    "seconds": 65.819,
+    "skipped": 8,
+    "evidence": "D:\\AI\\VFXStudio\\ollama-validation-20261102\\all-tests-final.log",
+    "scope": "Unit/integration tests; explicitly test-only HTTP daemons are not real LLM inference"
+  },
+  "real_local_model": {
+    "status": "passed",
+    "scope": "Real local Ollama + isolated Studio API + actual CPU preprocessing; no VACE video inference",
+    "model": "qwen3:8b",
+    "model_descriptor_observed_at_start": {
+      "name": "qwen3:8b",
+      "model": "qwen3:8b",
+      "size": 5225388164,
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "modified_at": "2026-10-31T20:39:26.0459734+02:00",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      }
+    },
+    "initial_runtime": {
+      "running": true,
+      "ready": true,
+      "owned": true,
+      "endpoint": "http://127.0.0.1:11434",
+      "version": "0.40.13",
+      "path_verification": "owned_child_environment",
+      "pid": 11628,
+      "models_dir": "D:\\AI\\Models\\Ollama",
+      "home_dir": "D:\\AI\\Ollama\\home",
+      "temp_dir": "D:\\AI\\Ollama\\temp",
+      "log_dir": "D:\\AI\\Ollama\\logs"
+    },
+    "seconds": 291.5163314342499,
+    "cases": [
+      {
+        "name": "ffmpeg_preparation",
+        "status": "passed",
+        "seconds": 163.56950420000067,
+        "project_id": "6a3525c6820545ed8ea2700f28de4550",
+        "revision_id": "8309d137390e4594bc169f5e6fb5b861",
+        "lexical_observations": [
+          {
+            "name": "predominantly English generator prompt",
+            "matched": true,
+            "detail": {
+              "latin_words": 53,
+              "total_words": 54
+            },
+            "scope": "lexical observation; not proof of semantic/visual fidelity"
+          },
+          {
+            "name": "blue coat stated",
+            "matched": true,
+            "detail": "Ariana, a young woman in a blue wool coat, stands still before the observatory gates on wet stone ground at night. Soft moonlight illuminates her face and the surrounding area. She holds no key, her hands visible and idle.\nAuthor state at this story time (must hold):\nАрина — coat_color: \"blue\"; copper_key: false",
+            "scope": "lexical observation; not proof of semantic/visual fidelity"
+          },
+          {
+            "name": "key state visible in text",
+            "matched": true,
+            "detail": "Ariana, a young woman in a blue wool coat, stands still before the observatory gates on wet stone ground at night. Soft moonlight illuminates her face and the surrounding area. She holds no key, her hands visible and idle.\nAuthor state at this story time (must hold):\nАрина — coat_color: \"blue\"; copper_key: false",
+            "scope": "lexical observation; not proof of semantic/visual fidelity"
+          }
+        ],
+        "plan_id": "ca8597a2c8b247a1a26e15ebd8f0eae3",
+        "prompt_version": "director-2.4",
+        "prompt_policy_sha256": "c4ad44ba2fd28105154fe16b7b23f0a4507b921f11f902e8abad66b5dde24477",
+        "visual_prompt": "Ariana, a young woman in a blue wool coat, stands still before the observatory gates on wet stone ground at night. Soft moonlight illuminates her face and the surrounding area. She holds no key, her hands visible and idle.",
+        "final_generator_prompt": "Ariana, a young woman in a blue wool coat, stands still before the observatory gates on wet stone ground at night. Soft moonlight illuminates her face and the surrounding area. She holds no key, her hands visible and idle.\nAuthor state at this story time (must hold):\nАрина — coat_color: \"blue\"; copper_key: false",
+        "native_token_budget": {
+          "fits": true,
+          "limit": 512,
+          "negative_tokens": 19,
+          "prompt_sha256": "2ded7d632fb85e0fefb299ef5e9f09aa3489bd88ffccad8c9c9260974b339f68",
+          "status": "checked",
+          "tokens": 78
+        },
+        "preparations": [
+          {
+            "asset_id": "a9c6446dd2b8496dbc14ee3c81aac6f9",
+            "id": "step1",
+            "job_id": "a9c6446dd2b8496dbc14ee3c81aac6f9",
+            "reason": "Director requested rotation of the source video by 90 degrees clockwise using ffmpeg.edit without altering duration, FPS, speed, or cropping.",
+            "role": "source",
+            "settings": {
+              "crf": 18,
+              "crop_bottom": 0,
+              "crop_left": 0,
+              "crop_right": 0,
+              "crop_top": 0,
+              "end": null,
+              "flip": false,
+              "fps": 0,
+              "long_side": 0,
+              "rotation": 90,
+              "speed": 1,
+              "start": 0
+            },
+            "source_id": "1ed70880940943f49f6040b3fa9a1ce1",
+            "status": "completed",
+            "tool": "ffmpeg.edit"
+          }
+        ],
+        "prompt_refinement": {
+          "original_visual_prompt": "Ariana, young woman in blue wool coat, stands still before the observatory gates with both hands visible. Wet stone ground, night, soft moonlight. The video is rotated 90 degrees clockwise via ffmpeg.edit without altering duration, FPS, speed, or cropping. No contours created.",
+          "reason": "executed_tool_details_in_visual_prompt",
+          "runtime": {
+            "eval_count": 78,
+            "prompt_eval_count": 475,
+            "total_duration": 28874642100
+          },
+          "status": "real_model_rewrite"
+        },
+        "prompt_repair": null,
+        "effective_state": [
+          {
+            "description": "Молодая женщина в синем шерстяном пальто.",
+            "id": "11111111111111111111111111111111",
+            "kind": "character",
+            "name": "Арина",
+            "properties": {
+              "coat_color": "blue",
+              "copper_key": false
+            },
+            "reference_ids": []
+          }
+        ],
+        "ai_runtime": {
+          "created_at": "2026-11-02T15:09:31.4400549Z",
+          "eval_count": 379,
+          "eval_duration": 95743810000,
+          "load_duration": 4946799000,
+          "model": "qwen3:8b",
+          "prompt_eval_count": 1973,
+          "prompt_eval_duration": 26985858000,
+          "total_duration": 127707718900
+        },
+        "execution_key": "e9d4b9946c561f00a99f0cce02d5cb3b75e0ca7729140cb632ead9cc57af3faa",
+        "provenance": {
+          "explicit_shot_brief_preserved": false,
+          "explicit_shot_brief_preserved_in_world": true,
+          "explicit_shot_brief_provided_to_ai": true,
+          "fact_ids": [
+            "44444444444444444444444444444444"
+          ],
+          "negative_prompt_origin": "ai",
+          "script_interpretation": "ollama_structured_plan",
+          "script_sha256": "11adbcd4694b64b140af0eda4428462da58912690211e19f754fe61a0a5e94cc",
+          "semantic_adherence": "not_evaluated",
+          "unconfirmed_fact_ids": [
+            "55555555555555555555555555555555"
+          ]
+        },
+        "quality": {
+          "semantic": "not_evaluated",
+          "temporal": "not_evaluated"
+        },
+        "visual_field_executed_tool_marker_remains": false,
+        "actual_ffmpeg_asset": {
+          "id": "a9c6446dd2b8496dbc14ee3c81aac6f9",
+          "role": "source",
+          "name": "analytic-eval — монтаж.mp4",
+          "width": 64,
+          "height": 96,
+          "fps": 24.0,
+          "frames": 3,
+          "duration": 0.125,
+          "url": "/api/v1/assets/a9c6446dd2b8496dbc14ee3c81aac6f9",
+          "thumbnail": "/api/v1/assets/a9c6446dd2b8496dbc14ee3c81aac6f9/thumbnail",
+          "provenance": {
+            "method": "ffmpeg_edit",
+            "source_id": "1ed70880940943f49f6040b3fa9a1ce1",
+            "generation_id": null,
+            "settings": {
+              "start": 0,
+              "end": null,
+              "speed": 1,
+              "long_side": 0,
+              "fps": 0,
+              "rotation": 90,
+              "flip": false,
+              "crop_left": 0,
+              "crop_top": 0,
+              "crop_right": 0,
+              "crop_bottom": 0,
+              "mute": false,
+              "volume": 1,
+              "crf": 18
+            }
+          }
+        },
+        "actual_decoded_output": {
+          "path": "D:\\AI\\VFXStudio\\ollama-validation-20261102\\derived-eval-a9c6446dd2b8496dbc14ee3c81aac6f9.mp4",
+          "width": 64,
+          "height": 96,
+          "frames_decoded": 3,
+          "fps": 24.0
+        }
+      },
+      {
+        "name": "canny_preparation",
+        "status": "passed",
+        "seconds": 121.6026084000041,
+        "project_id": "e3c5b790298d463e8eac7f7cbe1e56a5",
+        "revision_id": "40f58b84329443438d7ffc4d4a852c1b",
+        "lexical_observations": [
+          {
+            "name": "predominantly English generator prompt",
+            "matched": true,
+            "detail": {
+              "latin_words": 43,
+              "total_words": 44
+            },
+            "scope": "lexical observation; not proof of semantic/visual fidelity"
+          },
+          {
+            "name": "blue coat stated",
+            "matched": true,
+            "detail": "Ariana stands before the observatory gates, both hands empty. She wears a blue wool coat. The scene is night, with soft moonlight reflecting on wet stone by a river.\nAuthor state at this story time (must hold):\nАрина — coat_color: \"blue\"; copper_key: false",
+            "scope": "lexical observation; not proof of semantic/visual fidelity"
+          },
+          {
+            "name": "key state visible in text",
+            "matched": true,
+            "detail": "Ariana stands before the observatory gates, both hands empty. She wears a blue wool coat. The scene is night, with soft moonlight reflecting on wet stone by a river.\nAuthor state at this story time (must hold):\nАрина — coat_color: \"blue\"; copper_key: false",
+            "scope": "lexical observation; not proof of semantic/visual fidelity"
+          }
+        ],
+        "plan_id": "a2582db70276491bb57815a39f2a707e",
+        "prompt_version": "director-2.4",
+        "prompt_policy_sha256": "5559558e9869d8807b2cffee440fb93a5bf80853639286556d93e319c06fc46c",
+        "visual_prompt": "Ariana stands before the observatory gates, both hands empty. She wears a blue wool coat. The scene is night, with soft moonlight reflecting on wet stone by a river.",
+        "final_generator_prompt": "Ariana stands before the observatory gates, both hands empty. She wears a blue wool coat. The scene is night, with soft moonlight reflecting on wet stone by a river.\nAuthor state at this story time (must hold):\nАрина — coat_color: \"blue\"; copper_key: false",
+        "native_token_budget": {
+          "fits": true,
+          "limit": 512,
+          "negative_tokens": 1,
+          "prompt_sha256": "b327511e9e3b39be9d5897fda690b7152b90c25599f35b2958c4b3cb4cf8c522",
+          "status": "checked",
+          "tokens": 67
+        },
+        "preparations": [
+          {
+            "asset_id": "6611c4b035a2455ba3e5f7fbfa924847",
+            "id": "step1",
+            "job_id": "6611c4b035a2455ba3e5f7fbfa924847",
+            "reason": "Director requested Canny edges for contour generation.",
+            "role": "edges",
+            "settings": {
+              "aperture": 3,
+              "blur": 5,
+              "brightness": 0,
+              "clahe": false,
+              "clahe_clip": 2.0,
+              "close_gaps": 0,
+              "contrast": 1.0,
+              "end": null,
+              "fps": 24,
+              "high": 150,
+              "invert": false,
+              "l2": true,
+              "long_side": 0,
+              "low": 50,
+              "sigma": 1.0,
+              "start": 0,
+              "thickness": 1
+            },
+            "source_id": "1ed70880940943f49f6040b3fa9a1ce1",
+            "status": "completed",
+            "tool": "canny.video"
+          }
+        ],
+        "prompt_refinement": null,
+        "prompt_repair": null,
+        "effective_state": [
+          {
+            "description": "Молодая женщина в синем шерстяном пальто.",
+            "id": "11111111111111111111111111111111",
+            "kind": "character",
+            "name": "Арина",
+            "properties": {
+              "coat_color": "blue",
+              "copper_key": false
+            },
+            "reference_ids": []
+          }
+        ],
+        "ai_runtime": {
+          "created_at": "2026-11-02T15:12:04.7611484Z",
+          "eval_count": 322,
+          "eval_duration": 82310437000,
+          "load_duration": 5530236000,
+          "model": "qwen3:8b",
+          "prompt_eval_count": 2011,
+          "prompt_eval_duration": 29599282000,
+          "total_duration": 117480583600
+        },
+        "execution_key": "5d17323fcdf3c4a2c131026f7cefa06956f5449452d1e9e0a3733d896b4a5f19",
+        "provenance": {
+          "explicit_shot_brief_preserved": false,
+          "explicit_shot_brief_preserved_in_world": true,
+          "explicit_shot_brief_provided_to_ai": true,
+          "fact_ids": [
+            "44444444444444444444444444444444"
+          ],
+          "negative_prompt_origin": "ai",
+          "script_interpretation": "ollama_structured_plan",
+          "script_sha256": "11adbcd4694b64b140af0eda4428462da58912690211e19f754fe61a0a5e94cc",
+          "semantic_adherence": "not_evaluated",
+          "unconfirmed_fact_ids": [
+            "55555555555555555555555555555555"
+          ]
+        },
+        "quality": {
+          "semantic": "not_evaluated",
+          "temporal": "not_evaluated"
+        },
+        "visual_field_executed_tool_marker_remains": false,
+        "actual_canny_asset": {
+          "id": "6611c4b035a2455ba3e5f7fbfa924847",
+          "role": "edges",
+          "name": "analytic-eval — Canny.mp4",
+          "width": 96,
+          "height": 64,
+          "fps": 24.0,
+          "frames": 3,
+          "duration": 0.125,
+          "url": "/api/v1/assets/6611c4b035a2455ba3e5f7fbfa924847",
+          "thumbnail": "/api/v1/assets/6611c4b035a2455ba3e5f7fbfa924847/thumbnail",
+          "provenance": {
+            "method": "opencv_canny",
+            "source_id": "1ed70880940943f49f6040b3fa9a1ce1",
+            "settings": {
+              "low": 50,
+              "high": 150,
+              "blur": 5,
+              "sigma": 1.0,
+              "aperture": 3,
+              "l2": true,
+              "contrast": 1.0,
+              "brightness": 0,
+              "clahe": false,
+              "clahe_clip": 2.0,
+              "thickness": 1,
+              "close_gaps": 0,
+              "invert": false,
+              "long_side": 0,
+              "fps": 24,
+              "start": 0,
+              "end": null
+            }
+          }
+        }
+      }
+    ],
+    "lexical_summary": {
+      "observed": 6,
+      "matched": 6,
+      "unmatched": [],
+      "scope": "Lexical observations do not prove that generated video would satisfy the scene."
+    },
+    "semantic_quality": "not_evaluated; lexical observations are heuristics, not visual or semantic QA",
+    "no_video_inference_submitted_by_evaluator": true,
+    "evidence": "D:\\AI\\VFXStudio\\ollama-validation-20261102\\real-final-2-4.json"
+  },
+  "installed_runtime": {
+    "evidence": "D:\\AI\\Ollama\\install-metadata.json",
+    "metadata": {
+      "models": "D:\\AI\\Models\\Ollama",
+      "expected_sha256": "7afa38624fa62ee5d8293422d0ab084c1bb4603134c7f4dafce11a033b57cc19",
+      "published_at": "2026-10-28T19:55:04Z",
+      "actual_sha256": "7afa38624fa62ee5d8293422d0ab084c1bb4603134c7f4dafce11a033b57cc19",
+      "asset": "https://github.com/ollama/ollama/releases/download/v0.40.13/ollama-windows-amd64.zip",
+      "release": "v0.40.13",
+      "asset_size": 1601969847,
+      "checksum_verified": true,
+      "release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.13"
+    }
+  },
+  "package": {
+    "files": [
+      {
+        "path": "src/api.py",
+        "source_sha256": "aa1f3f15c644cbbd0c7840d00980e94afe827d77a45d11bffea0dcd68441fcd1",
+        "packaged_sha256": "aa1f3f15c644cbbd0c7840d00980e94afe827d77a45d11bffea0dcd68441fcd1",
+        "equal": true
+      },
+      {
+        "path": "src/benchmark_cli.py",
+        "source_sha256": "7532eae4415a8d97c89cc476796e9a3713aa7140f4503a79e4c01bfe6c245e37",
+        "packaged_sha256": "7532eae4415a8d97c89cc476796e9a3713aa7140f4503a79e4c01bfe6c245e37",
+        "equal": true
+      },
+      {
+        "path": "src/composition.py",
+        "source_sha256": "d8197a7bd4aa001d25d82d2e04914204ef394a17b49878e8e7eacd9058bf4149",
+        "packaged_sha256": "d8197a7bd4aa001d25d82d2e04914204ef394a17b49878e8e7eacd9058bf4149",
+        "equal": true
+      },
+      {
+        "path": "src/core/__init__.py",
+        "source_sha256": "0bbed70cf9b632709d7da218c98f4738d4a2db5d804a9fe3ef41be87ca8b8a68",
+        "packaged_sha256": "0bbed70cf9b632709d7da218c98f4738d4a2db5d804a9fe3ef41be87ca8b8a68",
+        "equal": true
+      },
+      {
+        "path": "src/core/assets.py",
+        "source_sha256": "529856c87dc5c5e35dfe1e3c14af184c5ccf277f164436464a1cdf03a473aa21",
+        "packaged_sha256": "529856c87dc5c5e35dfe1e3c14af184c5ccf277f164436464a1cdf03a473aa21",
+        "equal": true
+      },
+      {
+        "path": "src/core/benchmark.py",
+        "source_sha256": "5064f34338222888b82e37458c8d60386cbe33711f97e5239bbba1f6e3261d6a",
+        "packaged_sha256": "5064f34338222888b82e37458c8d60386cbe33711f97e5239bbba1f6e3261d6a",
+        "equal": true
+      },
+      {
+        "path": "src/core/blender_bridge.py",
+        "source_sha256": "fa9043ff2f1689558c9ea73f5ccfc1cda599963f7b3fbc4ed18dd7394f043a8d",
+        "packaged_sha256": "fa9043ff2f1689558c9ea73f5ccfc1cda599963f7b3fbc4ed18dd7394f043a8d",
+        "equal": true
+      },
+      {
+        "path": "src/core/configuration.py",
+        "source_sha256": "fc8511eb754e837ec872b3a3efde21a496813832be342906760c5500df8c4a0d",
+        "packaged_sha256": "fc8511eb754e837ec872b3a3efde21a496813832be342906760c5500df8c4a0d",
+        "equal": true
+      },
+      {
+        "path": "src/core/directory_lock.py",
+        "source_sha256": "3673bb0566b8a25505cb4a1c9343a2127d7addfa3f5e05024699c9206a9e2e37",
+        "packaged_sha256": "3673bb0566b8a25505cb4a1c9343a2127d7addfa3f5e05024699c9206a9e2e37",
+        "equal": true
+      },
+      {
+        "path": "src/core/edge_jobs.py",
+        "source_sha256": "7f664ed448beaff128e67ec70c562778efa827618dc8f50b647c2d2c9f3473ee",
+        "packaged_sha256": "7f664ed448beaff128e67ec70c562778efa827618dc8f50b647c2d2c9f3473ee",
+        "equal": true
+      },
+      {
+        "path": "src/core/edges.py",
+        "source_sha256": "1b452a38acd21775737b3e2b51e781ca4e3b1f36b0a5a28b028052d590f6d201",
+        "packaged_sha256": "1b452a38acd21775737b3e2b51e781ca4e3b1f36b0a5a28b028052d590f6d201",
+        "equal": true
+      },
+      {
+        "path": "src/core/edit_jobs.py",
+        "source_sha256": "350483f9820228d4c81fc7d3e2cf32986a5304ccd0be51045c12fed2a742baac",
+        "packaged_sha256": "350483f9820228d4c81fc7d3e2cf32986a5304ccd0be51045c12fed2a742baac",
+        "equal": true
+      },
+      {
+        "path": "src/core/engine.py",
+        "source_sha256": "9a7a83fd64d2a78d28b0cddb4fc9edebe855896983411da88497d80189af7cff",
+        "packaged_sha256": "9a7a83fd64d2a78d28b0cddb4fc9edebe855896983411da88497d80189af7cff",
+        "equal": true
+      },
+      {
+        "path": "src/core/execution.py",
+        "source_sha256": "0d7e6fa6eb417dd1e90918aaebf51d39a8c92c5b7ee686dc8b2a818e1a8fd17c",
+        "packaged_sha256": "0d7e6fa6eb417dd1e90918aaebf51d39a8c92c5b7ee686dc8b2a818e1a8fd17c",
+        "equal": true
+      },
+      {
+        "path": "src/core/generation_checkpoint.py",
+        "source_sha256": "b1cf14a3bb86f8ad9e16298495b2dbe30572434784551e9c9982e8015d0185dd",
+        "packaged_sha256": "b1cf14a3bb86f8ad9e16298495b2dbe30572434784551e9c9982e8015d0185dd",
+        "equal": true
+      },
+      {
+        "path": "src/core/gpu_telemetry.py",
+        "source_sha256": "fca7c32aebe4b50adbc67a17601b3b8a9da094683de75d6cc711ad469a00aabf",
+        "packaged_sha256": "fca7c32aebe4b50adbc67a17601b3b8a9da094683de75d6cc711ad469a00aabf",
+        "equal": true
+      },
+      {
+        "path": "src/core/input_dependencies.py",
+        "source_sha256": "cdb2302a82ffd9e01c803ef306f902d69a5128d3e97630108a843b5934517315",
+        "packaged_sha256": "cdb2302a82ffd9e01c803ef306f902d69a5128d3e97630108a843b5934517315",
+        "equal": true
+      },
+      {
+        "path": "src/core/input_watcher.py",
+        "source_sha256": "d2e82c15031071a3bb63fdcf4f8b694eb65417cb3eaae2bcd92c943c7d0b93c8",
+        "packaged_sha256": "d2e82c15031071a3bb63fdcf4f8b694eb65417cb3eaae2bcd92c943c7d0b93c8",
+        "equal": true
+      },
+      {
+        "path": "src/core/jobs.py",
+        "source_sha256": "239428adcc504fb1e2547d77ec745a635bad1c7011f6a6b315988845ba9ccf95",
+        "packaged_sha256": "239428adcc504fb1e2547d77ec745a635bad1c7011f6a6b315988845ba9ccf95",
+        "equal": true
+      },
+      {
+        "path": "src/core/media.py",
+        "source_sha256": "00c6ac136298f7666d11fe640917c80df0c8fa52618f8deec1a4957e1ba90359",
+        "packaged_sha256": "00c6ac136298f7666d11fe640917c80df0c8fa52618f8deec1a4957e1ba90359",
+        "equal": true
+      },
+      {
+        "path": "src/core/model_adapter.py",
+        "source_sha256": "076a74ea9145e9ad15dc5f19db84b517e1da00a65fc80398b4f7bc3fe6b1de30",
+        "packaged_sha256": "076a74ea9145e9ad15dc5f19db84b517e1da00a65fc80398b4f7bc3fe6b1de30",
+        "equal": true
+      },
+      {
+        "path": "src/core/progressive.py",
+        "source_sha256": "553027c1cb98d5257c39646ffed6393d39022b4f8c78e1427df23ae0c6707ecd",
+        "packaged_sha256": "553027c1cb98d5257c39646ffed6393d39022b4f8c78e1427df23ae0c6707ecd",
+        "equal": true
+      },
+      {
+        "path": "src/core/registry.py",
+        "source_sha256": "5c5a2f469fba83511fe09304b6960f8c3b5a7b99a1e591cf83c4a649c9777d24",
+        "packaged_sha256": "5c5a2f469fba83511fe09304b6960f8c3b5a7b99a1e591cf83c4a649c9777d24",
+        "equal": true
+      },
+      {
+        "path": "src/core/resolution.py",
+        "source_sha256": "12aec3a100da2fb725107868645e9f4523addbc67f46b6af62e389a1435f2be4",
+        "packaged_sha256": "12aec3a100da2fb725107868645e9f4523addbc67f46b6af62e389a1435f2be4",
+        "equal": true
+      },
+      {
+        "path": "src/core/resource_limits.py",
+        "source_sha256": "b695f2a072c702d8eda3b31a3c6b13aa4c9c7368905c727d011daa997c1b898c",
+        "packaged_sha256": "b695f2a072c702d8eda3b31a3c6b13aa4c9c7368905c727d011daa997c1b898c",
+        "equal": true
+      },
+      {
+        "path": "src/core/resource_policy.py",
+        "source_sha256": "595254a253e9b18d343342d752e3a46bec702887263148172e03bc4316f58178",
+        "packaged_sha256": "595254a253e9b18d343342d752e3a46bec702887263148172e03bc4316f58178",
+        "equal": true
+      },
+      {
+        "path": "src/core/scene_controls.py",
+        "source_sha256": "ff500fe56f5cd4f902021762fda630be211aec9f1300e7bd119cc2b5ff3fea48",
+        "packaged_sha256": "ff500fe56f5cd4f902021762fda630be211aec9f1300e7bd119cc2b5ff3fea48",
+        "equal": true
+      },
+      {
+        "path": "src/core/timeline.py",
+        "source_sha256": "cb030109a320c326d6d13385e80dd733c16225f71ea6a54e6b0179a97b5d78a2",
+        "packaged_sha256": "cb030109a320c326d6d13385e80dd733c16225f71ea6a54e6b0179a97b5d78a2",
+        "equal": true
+      },
+      {
+        "path": "src/core/tracking.py",
+        "source_sha256": "d28342fba0b8c878fc55884be25393771f59df349449a51fcac449dbb46f9008",
+        "packaged_sha256": "d28342fba0b8c878fc55884be25393771f59df349449a51fcac449dbb46f9008",
+        "equal": true
+      },
+      {
+        "path": "src/core/turbo.py",
+        "source_sha256": "cb4d0a89cb880aae3f06dfe004f2ae5e5c13c90bac1fc647b59745c897690ca3",
+        "packaged_sha256": "cb4d0a89cb880aae3f06dfe004f2ae5e5c13c90bac1fc647b59745c897690ca3",
+        "equal": true
+      },
+      {
+        "path": "src/core/video_editor.py",
+        "source_sha256": "6458a825dda792d294583410bdb7cef8765c897415472e838e88e0b3ac5e4e55",
+        "packaged_sha256": "6458a825dda792d294583410bdb7cef8765c897415472e838e88e0b3ac5e4e55",
+        "equal": true
+      },
+      {
+        "path": "src/director_api.py",
+        "source_sha256": "f1f39f4b5b0ccf68ee0edcdff473dde2d5088fa0320fd94edcc421c2d0603c87",
+        "packaged_sha256": "f1f39f4b5b0ccf68ee0edcdff473dde2d5088fa0320fd94edcc421c2d0603c87",
+        "equal": true
+      },
+      {
+        "path": "src/inspect_models.py",
+        "source_sha256": "aa39c677d8eb3b83cd34825d1a9678f9fd6eb1979c14c57407cb6ee5daf5b19e",
+        "packaged_sha256": "aa39c677d8eb3b83cd34825d1a9678f9fd6eb1979c14c57407cb6ee5daf5b19e",
+        "equal": true
+      },
+      {
+        "path": "src/models/__init__.py",
+        "source_sha256": "a0c03841814480802e7c43c91bbe290a88f300292b53a250c0d3e32be3ff240b",
+        "packaged_sha256": "a0c03841814480802e7c43c91bbe290a88f300292b53a250c0d3e32be3ff240b",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/__init__.py",
+        "source_sha256": "daddbb40f04e70570d6127b53f86fb5baa0266eeefbdd4efb5a2e4bf2eb4aa08",
+        "packaged_sha256": "daddbb40f04e70570d6127b53f86fb5baa0266eeefbdd4efb5a2e4bf2eb4aa08",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/adapter.py",
+        "source_sha256": "20168f83ad6a4d3b003ad1cfde804c400e46d502041dd49adb43539694c042ac",
+        "packaged_sha256": "20168f83ad6a4d3b003ad1cfde804c400e46d502041dd49adb43539694c042ac",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/checkpoint.py",
+        "source_sha256": "c02fc8ab024662366d8efebae0c7446e0c0a4ee69a0d8bf4bd98ea0297dba6c0",
+        "packaged_sha256": "c02fc8ab024662366d8efebae0c7446e0c0a4ee69a0d8bf4bd98ea0297dba6c0",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/conditioning.py",
+        "source_sha256": "a6a265a9025f1dfa3d8ad1d7a28013bd42dae6f54ffa32028e9ec46e574b55c9",
+        "packaged_sha256": "a6a265a9025f1dfa3d8ad1d7a28013bd42dae6f54ffa32028e9ec46e574b55c9",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/conditioning_cache.py",
+        "source_sha256": "aeace718e56beac453b1ada6dd1d2d413fdc6c8c0369965a1bbd595d56d853c6",
+        "packaged_sha256": "aeace718e56beac453b1ada6dd1d2d413fdc6c8c0369965a1bbd595d56d853c6",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/low_memory.py",
+        "source_sha256": "0db7244fff8114c724291dd03687e846e044f1dfe37e2f9ecd628792ad338db1",
+        "packaged_sha256": "0db7244fff8114c724291dd03687e846e044f1dfe37e2f9ecd628792ad338db1",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/memory_manager.py",
+        "source_sha256": "fdbdbdc5124f24bfd1f5586c9adbac544d42dce2d9752a56bf5646331d9193a6",
+        "packaged_sha256": "fdbdbdc5124f24bfd1f5586c9adbac544d42dce2d9752a56bf5646331d9193a6",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/offload_hooks.py",
+        "source_sha256": "7b4c9577cfa4cfdabcfd3e543304d99e419617d286269d6a2aaec4c35d4ad6c6",
+        "packaged_sha256": "7b4c9577cfa4cfdabcfd3e543304d99e419617d286269d6a2aaec4c35d4ad6c6",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/plugin.py",
+        "source_sha256": "3e9bdf688fe119ce291b82ded786600f479a2e2fefadaa7c677d12ef1d461959",
+        "packaged_sha256": "3e9bdf688fe119ce291b82ded786600f479a2e2fefadaa7c677d12ef1d461959",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/profiling.py",
+        "source_sha256": "d82841ef344dec7a4050f262ae67ab429f6c72a805354d62a8d44a0654601147",
+        "packaged_sha256": "d82841ef344dec7a4050f262ae67ab429f6c72a805354d62a8d44a0654601147",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/prompt_budget.py",
+        "source_sha256": "3fff13dc84da5657811fee62c69e605df462d23028e18865bfa57e4f9b5a6e51",
+        "packaged_sha256": "3fff13dc84da5657811fee62c69e605df462d23028e18865bfa57e4f9b5a6e51",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/step_checkpoint.py",
+        "source_sha256": "55508074b73bde4e8052ead7c7d845d31cc45e3d55551d80fa044aa4af27db57",
+        "packaged_sha256": "55508074b73bde4e8052ead7c7d845d31cc45e3d55551d80fa044aa4af27db57",
+        "equal": true
+      },
+      {
+        "path": "src/models/vace_skyreels/streamed_weights.py",
+        "source_sha256": "15b759bacc535939bd4e2b103aa8f4d5ff5712d4a6363084d2c245acb55370c2",
+        "packaged_sha256": "15b759bacc535939bd4e2b103aa8f4d5ff5712d4a6363084d2c245acb55370c2",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/__init__.py",
+        "source_sha256": "9401ba5b12c0e4a548197a89d8eb364d66a5ced0223b3c392914af3feaf2200d",
+        "packaged_sha256": "9401ba5b12c0e4a548197a89d8eb364d66a5ced0223b3c392914af3feaf2200d",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/compiler.py",
+        "source_sha256": "1bd1b8fcc8a61cbf5b56f8e7afe4ae7f8794fdf735549145ca446f338c2c85ef",
+        "packaged_sha256": "1bd1b8fcc8a61cbf5b56f8e7afe4ae7f8794fdf735549145ca446f338c2c85ef",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/planners.py",
+        "source_sha256": "bd3ae1d380e519a81d15cbe5965ebbe0e46bd5e3c9d4edff1c64f36297e0a776",
+        "packaged_sha256": "bd3ae1d380e519a81d15cbe5965ebbe0e46bd5e3c9d4edff1c64f36297e0a776",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/planning.py",
+        "source_sha256": "b2ea76cb16429b31dffac9bd98b873d4e466849c3307d1e2c182d37724c128a9",
+        "packaged_sha256": "b2ea76cb16429b31dffac9bd98b873d4e466849c3307d1e2c182d37724c128a9",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/preparation.py",
+        "source_sha256": "1c0dd5a1b4af4f712dbf4802d19b700f31712d94bb46d73937fcec4cd5c38db4",
+        "packaged_sha256": "1c0dd5a1b4af4f712dbf4802d19b700f31712d94bb46d73937fcec4cd5c38db4",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/prompts.py",
+        "source_sha256": "8ee18c073157ae62f0ea07bb405be1ebd04019ef4a89d77dc7727eb6812f9692",
+        "packaged_sha256": "8ee18c073157ae62f0ea07bb405be1ebd04019ef4a89d77dc7727eb6812f9692",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/runtime.py",
+        "source_sha256": "4434d3b49aa7c8a8c24c955a45311b16c1f13d7b44eb148eb220635f0dba4a53",
+        "packaged_sha256": "4434d3b49aa7c8a8c24c955a45311b16c1f13d7b44eb148eb220635f0dba4a53",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/service.py",
+        "source_sha256": "f68e34b7773155b0434fc3417580e34b95a1088a9f36d795fa93f2e3c430c4de",
+        "packaged_sha256": "f68e34b7773155b0434fc3417580e34b95a1088a9f36d795fa93f2e3c430c4de",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/tool_schema.py",
+        "source_sha256": "7b8f6753abedff626d24746a7623a8c26c90b17d4e56fd371ded630b716efb33",
+        "packaged_sha256": "7b8f6753abedff626d24746a7623a8c26c90b17d4e56fd371ded630b716efb33",
+        "equal": true
+      },
+      {
+        "path": "src/orchestration/tools.py",
+        "source_sha256": "91d8dafc92250a261a3e2ce58a2714bb8673e3de29ee1676c9e0253e94b96bb5",
+        "packaged_sha256": "91d8dafc92250a261a3e2ce58a2714bb8673e3de29ee1676c9e0253e94b96bb5",
+        "equal": true
+      },
+      {
+        "path": "src/probe_inference.py",
+        "source_sha256": "2875f1b11cf423ecedcf7e9ba85c72b55bcc89c81f01a3195b96daca3ed1ab3d",
+        "packaged_sha256": "2875f1b11cf423ecedcf7e9ba85c72b55bcc89c81f01a3195b96daca3ed1ab3d",
+        "equal": true
+      },
+      {
+        "path": "src/scene_geometry/__init__.py",
+        "source_sha256": "8aa11956bb685f8508a402060c430e1b470d1ac806fd8640d7af4150a7641f4d",
+        "packaged_sha256": "8aa11956bb685f8508a402060c430e1b470d1ac806fd8640d7af4150a7641f4d",
+        "equal": true
+      },
+      {
+        "path": "src/scene_geometry/manifest.py",
+        "source_sha256": "cd4b359f969ffe574e94af725a08db527f9b32b6a413cb220cad4816207c8247",
+        "packaged_sha256": "cd4b359f969ffe574e94af725a08db527f9b32b6a413cb220cad4816207c8247",
+        "equal": true
+      },
+      {
+        "path": "src/scene_geometry/projection.py",
+        "source_sha256": "445728c3cae1d5dd82def9d439641ed163be1aca2a4fc618a55cea02d4028199",
+        "packaged_sha256": "445728c3cae1d5dd82def9d439641ed163be1aca2a4fc618a55cea02d4028199",
+        "equal": true
+      },
+      {
+        "path": "src/scene_geometry/renderer.py",
+        "source_sha256": "c809e21e813f36a55e3f0480d898115e3a641463d717e4d115902fd7e3da822c",
+        "packaged_sha256": "c809e21e813f36a55e3f0480d898115e3a641463d717e4d115902fd7e3da822c",
+        "equal": true
+      },
+      {
+        "path": "src/verify_checkpoint.py",
+        "source_sha256": "fd1ad2af227ec59a0c8f68e24676e0b73e21654d6abce7cfc2266a9f0bb2e061",
+        "packaged_sha256": "fd1ad2af227ec59a0c8f68e24676e0b73e21654d6abce7cfc2266a9f0bb2e061",
+        "equal": true
+      },
+      {
+        "path": "src/verify_runtime.py",
+        "source_sha256": "e4fc33a0481e6b30a271bb79a08f95e4086883770f33979577c8bfa8e36c3029",
+        "packaged_sha256": "e4fc33a0481e6b30a271bb79a08f95e4086883770f33979577c8bfa8e36c3029",
+        "equal": true
+      },
+      {
+        "path": "src/vfx.py",
+        "source_sha256": "f823c82b6fc83609c7e0a808445f9c8ff9072f10fd6d697813f72bc592773f2d",
+        "packaged_sha256": "f823c82b6fc83609c7e0a808445f9c8ff9072f10fd6d697813f72bc592773f2d",
+        "equal": true
+      },
+      {
+        "path": "src/worker.py",
+        "source_sha256": "00499df03b7b6502d1d97f737ff2f87ac8860ae5a3e7c8fb4fb62ba8d77f78d9",
+        "packaged_sha256": "00499df03b7b6502d1d97f737ff2f87ac8860ae5a3e7c8fb4fb62ba8d77f78d9",
+        "equal": true
+      },
+      {
+        "path": "src/world/__init__.py",
+        "source_sha256": "913bee2a11fd90e7e3542efff4c65568fed1c27ca519f618250349aa90b65d0e",
+        "packaged_sha256": "913bee2a11fd90e7e3542efff4c65568fed1c27ca519f618250349aa90b65d0e",
+        "equal": true
+      },
+      {
+        "path": "src/world/store.py",
+        "source_sha256": "e7054096c7452b332a4d191e83177bf24a85d9e079cf614aa9390865514fd1c6",
+        "packaged_sha256": "e7054096c7452b332a4d191e83177bf24a85d9e079cf614aa9390865514fd1c6",
+        "equal": true
+      },
+      {
+        "path": "src/world/validation.py",
+        "source_sha256": "2e5709d318df893e7178278971b648b9c8c10585af3fbceb78ed5dc9b567ecb9",
+        "packaged_sha256": "2e5709d318df893e7178278971b648b9c8c10585af3fbceb78ed5dc9b567ecb9",
+        "equal": true
+      },
+      {
+        "path": "web/assets/vfx-studio-ai.ico",
+        "source_sha256": "e6f0232c1848443ebbdcba4f41747721549b7808e71163ea29bc47fdd37fd02e",
+        "packaged_sha256": "e6f0232c1848443ebbdcba4f41747721549b7808e71163ea29bc47fdd37fd02e",
+        "equal": true
+      },
+      {
+        "path": "web/assets/vfx-studio-ai.png",
+        "source_sha256": "7d5a77335f858ee94fccac47ebd18952dd60e7a91bd15363139bd4d5024cd6d9",
+        "packaged_sha256": "7d5a77335f858ee94fccac47ebd18952dd60e7a91bd15363139bd4d5024cd6d9",
+        "equal": true
+      },
+      {
+        "path": "web/blender.css",
+        "source_sha256": "89fa1b46b9522894876ed29456396778fa10885ba511a5d27761a360205521f3",
+        "packaged_sha256": "89fa1b46b9522894876ed29456396778fa10885ba511a5d27761a360205521f3",
+        "equal": true
+      },
+      {
+        "path": "web/blender.js",
+        "source_sha256": "105a13c9ba098d687a3ed5938ac66368de957c18c7e96921e4323337b66b9c97",
+        "packaged_sha256": "105a13c9ba098d687a3ed5938ac66368de957c18c7e96921e4323337b66b9c97",
+        "equal": true
+      },
+      {
+        "path": "web/branding.css",
+        "source_sha256": "af9262c1c3a4492b94464eb341f4ebc9dfadd6d2cb4e3ad1ea5efc584a952a68",
+        "packaged_sha256": "af9262c1c3a4492b94464eb341f4ebc9dfadd6d2cb4e3ad1ea5efc584a952a68",
+        "equal": true
+      },
+      {
+        "path": "web/client.js",
+        "source_sha256": "63d0918ec0e89cd70280ec37eaaca16229514f5194b8539c0e8798bb4f8daa50",
+        "packaged_sha256": "63d0918ec0e89cd70280ec37eaaca16229514f5194b8539c0e8798bb4f8daa50",
+        "equal": true
+      },
+      {
+        "path": "web/director.css",
+        "source_sha256": "16821287986c78a4d388b111a22a46d201e08128ae2b21c5e57f617a47e4eaa3",
+        "packaged_sha256": "16821287986c78a4d388b111a22a46d201e08128ae2b21c5e57f617a47e4eaa3",
+        "equal": true
+      },
+      {
+        "path": "web/director.html",
+        "source_sha256": "5dccc04cd68e214b37cf3f6b881d53d38d1a69d10ab0fb3956d8270ec7da5e50",
+        "packaged_sha256": "5dccc04cd68e214b37cf3f6b881d53d38d1a69d10ab0fb3956d8270ec7da5e50",
+        "equal": true
+      },
+      {
+        "path": "web/director.js",
+        "source_sha256": "3dee6048ba8e9111605d7e4f78336dd9e2ff0a7533ac1e34b4684f53d3c6e26d",
+        "packaged_sha256": "3dee6048ba8e9111605d7e4f78336dd9e2ff0a7533ac1e34b4684f53d3c6e26d",
+        "equal": true
+      },
+      {
+        "path": "web/edge.css",
+        "source_sha256": "0971cb7a128ddf4fb4bcba07415d4247289dd71c1c7a18133549f3fb037627db",
+        "packaged_sha256": "0971cb7a128ddf4fb4bcba07415d4247289dd71c1c7a18133549f3fb037627db",
+        "equal": true
+      },
+      {
+        "path": "web/editor.css",
+        "source_sha256": "6ff74e59e3772f413940ac7bb7e3c431abd94cec45f9c7962b83a2dec7b3c11d",
+        "packaged_sha256": "6ff74e59e3772f413940ac7bb7e3c431abd94cec45f9c7962b83a2dec7b3c11d",
+        "equal": true
+      },
+      {
+        "path": "web/editor.js",
+        "source_sha256": "38409174429548a4cddcf1c08ed9aac246ccd2cbfd331978038527af321d7711",
+        "packaged_sha256": "38409174429548a4cddcf1c08ed9aac246ccd2cbfd331978038527af321d7711",
+        "equal": true
+      },
+      {
+        "path": "web/index.html",
+        "source_sha256": "1bc48ff1bb5d2ebcde04000cac3a4c2bfbdc0f8098e539054b4d8e051acc73e8",
+        "packaged_sha256": "1bc48ff1bb5d2ebcde04000cac3a4c2bfbdc0f8098e539054b4d8e051acc73e8",
+        "equal": true
+      },
+      {
+        "path": "web/navigation.css",
+        "source_sha256": "42b84cac0dfb6c6b70bcdd7e83e913809069a8ff0efb4ba7643ebe3c46b81779",
+        "packaged_sha256": "42b84cac0dfb6c6b70bcdd7e83e913809069a8ff0efb4ba7643ebe3c46b81779",
+        "equal": true
+      },
+      {
+        "path": "web/navigation.js",
+        "source_sha256": "18781aa34049d15f701eff121fd099e649a169663f5f3fd5108f718183a10bff",
+        "packaged_sha256": "18781aa34049d15f701eff121fd099e649a169663f5f3fd5108f718183a10bff",
+        "equal": true
+      },
+      {
+        "path": "web/resources.css",
+        "source_sha256": "d57e21c59b6a67a99e9af34afa2e4d86f4bda3b0a9b430600d97b233f97a44df",
+        "packaged_sha256": "d57e21c59b6a67a99e9af34afa2e4d86f4bda3b0a9b430600d97b233f97a44df",
+        "equal": true
+      },
+      {
+        "path": "web/resources.js",
+        "source_sha256": "d8353dbbaa49d5889fd611748c9a28cde776503c84ba29581e9fbcf8f144a4f5",
+        "packaged_sha256": "d8353dbbaa49d5889fd611748c9a28cde776503c84ba29581e9fbcf8f144a4f5",
+        "equal": true
+      },
+      {
+        "path": "web/sizing.js",
+        "source_sha256": "025d1c8620fc7f2f6f60021c3741cc432ebd2a7580e230a9dda872014e3c446e",
+        "packaged_sha256": "025d1c8620fc7f2f6f60021c3741cc432ebd2a7580e230a9dda872014e3c446e",
+        "equal": true
+      },
+      {
+        "path": "web/style.css",
+        "source_sha256": "50b028f687629a47234ad5eb5f66ce97846031b347275dbbf80f248cd71aae6d",
+        "packaged_sha256": "50b028f687629a47234ad5eb5f66ce97846031b347275dbbf80f248cd71aae6d",
+        "equal": true
+      },
+      {
+        "path": "web/tracking.css",
+        "source_sha256": "8d01c0d5a1e47ae279ebb7be6af8b1ac3219b5d140674653bc8e81bc7682ea51",
+        "packaged_sha256": "8d01c0d5a1e47ae279ebb7be6af8b1ac3219b5d140674653bc8e81bc7682ea51",
+        "equal": true
+      },
+      {
+        "path": "web/tracking.js",
+        "source_sha256": "eda8f66ed4ac887179c9bdacbcec2e7e3995df7a6503cf74fc25a50b1264f802",
+        "packaged_sha256": "eda8f66ed4ac887179c9bdacbcec2e7e3995df7a6503cf74fc25a50b1264f802",
+        "equal": true
+      },
+      {
+        "path": "config/desktop.json",
+        "source_sha256": "55426f9d5a2ee8ccd2f0a5a9ab56d4befc0bf75c10f1e5d989947f61be30d452",
+        "packaged_sha256": "55426f9d5a2ee8ccd2f0a5a9ab56d4befc0bf75c10f1e5d989947f61be30d452",
+        "equal": true
+      },
+      {
+        "path": "start_ollama.ps1",
+        "source_sha256": "2a12d545f311b993a184f923b242d2e15e7f4fe0ca8cf5feec643cb96b845250",
+        "packaged_sha256": "2a12d545f311b993a184f923b242d2e15e7f4fe0ca8cf5feec643cb96b845250",
+        "equal": true
+      },
+      {
+        "path": "install_ollama.ps1",
+        "source_sha256": "69db0f5e914bb14e08281eef8e873a27581bf904215dcde5e184acaf122325db",
+        "packaged_sha256": "69db0f5e914bb14e08281eef8e873a27581bf904215dcde5e184acaf122325db",
+        "equal": true
+      }
+    ],
+    "all_equal": true,
+    "exe_sha256": "dd7e6a9310085fe1169d787ae221d75cc1fa75bee602b7e4d4551ef78f1e26fc",
+    "exe_bytes": 9407535,
+    "exe_path": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\dist\\VFX Studio AI\\VFX Studio AI.exe"
+  },
+  "native_inference": {
+    "status": "passed",
+    "scope": "Real frozen EXE + Qwen3 AI plan + actual Canny -> native VACE -> MP4",
+    "seconds": 495.8975625038147,
+    "project_id": "e3c5b790298d463e8eac7f7cbe1e56a5",
+    "plan_id": "a2582db70276491bb57815a39f2a707e",
+    "job_id": "1c17303002b74ed8b5773b8748f3db40",
+    "decoded_frames": 3,
+    "decoded_fps": 24.0,
+    "ollama_before_generation": {
+      "models": []
+    },
+    "spec": {
+      "backend": "vace-local",
+      "black_generates": true,
+      "fps": 24.0,
+      "frames": 3,
+      "guidance": 1.0,
+      "height": 64,
+      "inputs": {
+        "controls": {
+          "edges": "6611c4b035a2455ba3e5f7fbfa924847"
+        },
+        "end_frame": null,
+        "mask": null,
+        "references": [],
+        "source": null
+      },
+      "match_source": true,
+      "negative_prompt": "",
+      "options": {},
+      "prompt": "Ariana stands before the observatory gates, both hands empty. She wears a blue wool coat. The scene is night, with soft moonlight reflecting on wet stone by a river.\nAuthor state at this story time (must hold):\nАрина — coat_color: \"blue\"; copper_key: false",
+      "seed": 42,
+      "steps": 1,
+      "width": 96
+    },
+    "output": "D:\\AI\\VFXStudio\\ollama-validation-20261102\\ai-native-result.mp4",
+    "evidence": "D:\\AI\\VFXStudio\\ollama-validation-20261102\\native-from-ai-report.json",
+    "matches_final_evaluation_plan": true,
+    "semantic_quality": "not_evaluated",
+    "benchmark": {
+      "format": "vfx-benchmark",
+      "version": 1,
+      "status": "completed",
+      "workload": {
+        "backend": "vace_skyreels",
+        "prompt": "Ariana stands before the observatory gates, both hands empty. She wears a blue wool coat. The scene is night, with soft moonlight reflecting on wet stone by a river.\nAuthor state at this story time (must hold):\nАрина — coat_color: \"blue\"; copper_key: false",
+        "negative_prompt": "",
+        "width": 96,
+        "height": 64,
+        "frames": 5,
+        "steps": 1,
+        "seed": 42,
+        "guidance": 1.0,
+        "dtype": "float16",
+        "inputs": "da2c66ef50995d2c035a32dcdc152c8291f7479f76cd62d6f17e3260477448c1",
+        "model": "7c65e95686e7e59b369ca549e06b55591461ef67fb8e067f361d28a7a7381c1f"
+      },
+      "wall_seconds": 453.98052880000614,
+      "stages": {
+        "prompt_encoding": {
+          "calls": 1,
+          "wall_seconds": 146.33360359999642,
+          "failures": 0
+        },
+        "conditioning_preprocess": {
+          "calls": 1,
+          "wall_seconds": 0.034417900009430014,
+          "failures": 0
+        },
+        "vae_encode": {
+          "calls": 2,
+          "wall_seconds": 2.390154699984123,
+          "failures": 0
+        },
+        "conditioning_vae": {
+          "calls": 1,
+          "wall_seconds": 3.0324044000008143,
+          "failures": 0
+        },
+        "conditioning_masks": {
+          "calls": 1,
+          "wall_seconds": 0.03725630001281388,
+          "failures": 0
+        },
+        "noise_latents": {
+          "calls": 1,
+          "wall_seconds": 0.0007209000032162294,
+          "failures": 0
+        },
+        "transformer": {
+          "calls": 1,
+          "wall_seconds": 303.4349543999997,
+          "failures": 0
+        },
+        "scheduler_step": {
+          "calls": 1,
+          "wall_seconds": 0.23107349999190774,
+          "failures": 0
+        },
+        "vae_decode": {
+          "calls": 1,
+          "wall_seconds": 0.545229900002596,
+          "failures": 0
+        }
+      },
+      "counters": {
+        "transfer.weights.cpu_to_cuda": {
+          "count": 1,
+          "bytes": 34734209152
+        }
+      },
+      "resource_peaks": {},
+      "metadata": {
+        "memory_plan": {
+          "mode": "sequential",
+          "device": "cuda:0",
+          "activation_reserve_bytes": 2147483648,
+          "ram_cache_bytes": 1137675001,
+          "gpu_cache_bytes": 160866710,
+          "vae_resident": true,
+          "prefetch": true,
+          "reason": "Full transformer does not fit with reserve; bounded weight cache"
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "capability": [
+            7,
+            5
+          ],
+          "bf16_native": false
+        },
+        "weight_cache_total": {
+          "requests": 1331,
+          "ram_hits": 12,
+          "gpu_hits": 165,
+          "source_reads": 1331,
+          "source_bytes": 34734209152,
+          "h2d_bytes": 34734209152,
+          "h2d_avoided_bytes": 0,
+          "prefetch_submitted": 177,
+          "prefetch_used": 171,
+          "prefetch_pin_failures": 0,
+          "gpu_evictions": 0,
+          "ram_evictions": 0,
+          "disk_reads": 1331,
+          "disk_read_bytes": 34679793792,
+          "disk_read_seconds": 261.71641559994896,
+          "ram_cache_bytes": 1137674368,
+          "gpu_cache_bytes": 160860288,
+          "ram_budget_bytes": 1137675001,
+          "gpu_budget_bytes": 160866710,
+          "pinned_staging_bytes": 128,
+          "ram_pressure_latched": false,
+          "prefetch_enabled": true
+        },
+        "weight_cache_window": {
+          "requests": 1331,
+          "ram_hits": 12,
+          "gpu_hits": 165,
+          "source_reads": 1331,
+          "source_bytes": 34734209152,
+          "h2d_bytes": 34734209152,
+          "h2d_avoided_bytes": 0
+        },
+        "conditioning_cache": {
+          "hits": 0,
+          "misses": 3,
+          "cpu_size": 0,
+          "gpu_size": 4243456,
+          "h2d_bytes": 0,
+          "d2h_bytes": 4243456,
+          "disk_hits": 0,
+          "disk_misses": 1,
+          "vae_hits": 0,
+          "dirty_frames": 0,
+          "vae_disk_hits": 0,
+          "vae_disk_misses": 2
+        }
+      },
+      "resource_samples": {},
+      "timing_scope": "wall intervals; nested/concurrent stages overlap and must not be summed",
+      "utilization_scope": "GPU utilization is sampled whole-device/all-processes; means are not time weighted",
+      "quality": null,
+      "runtime": {
+        "python": "3.13.12",
+        "torch": "2.8.0+cu128",
+        "cuda": "12.8"
+      },
+      "profiling": {
+        "cuda_events": false,
+        "kineto_trace": null
+      },
+      "cuda_stage_intervals": null,
+      "cuda_memory": {
+        "allocated_bytes": 705225216,
+        "reserved_bytes": 1176502272,
+        "peak_allocated_bytes": 1017951744,
+        "peak_reserved_bytes": 1176502272,
+        "device": 0,
+        "scope": "native worker Torch allocator, current CUDA device"
+      },
+      "kernel_profile": null,
+      "engine_context": {
+        "job": "1c17303002b74ed8b5773b8748f3db40",
+        "window": 1,
+        "attempt": 1
+      }
+    },
+    "benchmark_summary": {
+      "format": "vfx-benchmark",
+      "version": 1,
+      "status": "completed",
+      "workload": {
+        "spec": {
+          "backend": "vace-local",
+          "prompt": "Ariana stands before the observatory gates, both hands empty. She wears a blue wool coat. The scene is night, with soft moonlight reflecting on wet stone by a river.\nAuthor state at this story time (must hold):\nАрина — coat_color: \"blue\"; copper_key: false",
+          "negative_prompt": "",
+          "inputs": {
+            "references": [],
+            "controls": {
+              "edges": "D:\\AI\\VFXStudio\\ollama-validation-20261102\\data\\media\\6611c4b035a2455ba3e5f7fbfa924847.mp4"
+            }
+          },
+          "width": 96,
+          "height": 64,
+          "frames": 3,
+          "match_source": true,
+          "fps": 24.0,
+          "steps": 1,
+          "guidance": 1.0,
+          "seed": 42,
+          "black_generates": true,
+          "options": {}
+        },
+        "backend": {
+          "provider": "vace_skyreels",
+          "config": {
+            "checkpoint": "D:/AI/Models/VACE_Skyreels_V3_R2V_Merge/wan-14B_vace_skyreels_v3_R2V_fp16_v1.safetensors",
+            "components": "D:/AI/Models/Wan2.1-VACE-14B-Diffusers",
+            "dtype": "float16",
+            "cpu_offload": true,
+            "offload_mode": "adaptive",
+            "cache_dir": "D:\\AI\\VFXStudio\\ollama-validation-20261102\\cache"
+          }
+        },
+        "fingerprints": {
+          "inputs": [
+            {
+              "path": "D:\\AI\\VFXStudio\\ollama-validation-20261102\\data\\media\\6611c4b035a2455ba3e5f7fbfa924847.mp4",
+              "kind": "file",
+              "size": 2090,
+              "mtime_ns": 1793632325287756600
+            }
+          ],
+          "model": [
+            {
+              "path": "D:\\AI\\Models\\VACE_Skyreels_V3_R2V_Merge\\wan-14B_vace_skyreels_v3_R2V_fp16_v1.safetensors",
+              "kind": "file",
+              "size": 34679965944,
+              "mtime_ns": 1790082413275877000
+            },
+            {
+              "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers",
+              "kind": "directory",
+              "size": 4096,
+              "mtime_ns": 1790083677385784300,
+              "files": [
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\.gitignore",
+                  "size": 1,
+                  "mtime_ns": 1790082415069337100
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\model_index.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082415936911500
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\scheduler\\scheduler_config.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416033780600
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\config.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416099057800
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\model-00001-of-00003.safetensors.metadata",
+                  "size": 128,
+                  "mtime_ns": 1790083677386785500
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\model-00002-of-00003.safetensors.metadata",
+                  "size": 128,
+                  "mtime_ns": 1790083604840235900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\model-00003-of-00003.safetensors.metadata",
+                  "size": 128,
+                  "mtime_ns": 1790082842889720400
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\model.safetensors.index.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416018795000
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\tokenizer\\special_tokens_map.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416043781800
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\tokenizer\\spiece.model.metadata",
+                  "size": 127,
+                  "mtime_ns": 1790082420568897800
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\tokenizer\\tokenizer.json.metadata",
+                  "size": 127,
+                  "mtime_ns": 1790082443532365700
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\tokenizer\\tokenizer_config.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416633676400
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\transformer\\config.json.metadata",
+                  "size": 103,
+                  "mtime_ns": 1790082416653645200
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\vae\\config.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416707921900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\vae\\diffusion_pytorch_model.safetensors.metadata",
+                  "size": 128,
+                  "mtime_ns": 1790082651132424000
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\model_index.json",
+                  "size": 408,
+                  "mtime_ns": 1790082415928588600
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\scheduler\\scheduler_config.json",
+                  "size": 751,
+                  "mtime_ns": 1790082416033780600
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\config.json",
+                  "size": 850,
+                  "mtime_ns": 1790082416089081200
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\model-00001-of-00003.safetensors",
+                  "size": 4935812536,
+                  "mtime_ns": 1790083677384783800
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\model-00002-of-00003.safetensors",
+                  "size": 4983103192,
+                  "mtime_ns": 1790083604837235000
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\model-00003-of-00003.safetensors",
+                  "size": 1442935480,
+                  "mtime_ns": 1790082842884691300
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\model.safetensors.index.json",
+                  "size": 22476,
+                  "mtime_ns": 1790082416008811200
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\tokenizer\\special_tokens_map.json",
+                  "size": 7079,
+                  "mtime_ns": 1790082416038805600
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\tokenizer\\spiece.model",
+                  "size": 4548313,
+                  "mtime_ns": 1790082420565897500
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\tokenizer\\tokenizer.json",
+                  "size": 16837459,
+                  "mtime_ns": 1790082443530273400
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\tokenizer\\tokenizer_config.json",
+                  "size": 61786,
+                  "mtime_ns": 1790082416628669900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\transformer\\config.json",
+                  "size": 610,
+                  "mtime_ns": 1790082416648679900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\vae\\config.json",
+                  "size": 724,
+                  "mtime_ns": 1790082416707921900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\vae\\diffusion_pytorch_model.safetensors",
+                  "size": 507591892,
+                  "mtime_ns": 1790082651129312300
+                }
+              ]
+            }
+          ]
+        },
+        "resume": false
+      },
+      "wall_seconds": 490.9561803999968,
+      "stages": {},
+      "counters": {},
+      "resource_peaks": {
+        "resident_ram_mb": 1577.82,
+        "peak_resident_ram_mb": 11589.79,
+        "private_commit_mb": 4051.25
+      },
+      "metadata": {
+        "resource_policy": {
+          "ram_limit_gb": 0,
+          "cpu_percent": 100,
+          "cpu_threads": 0,
+          "turbo_enabled": false,
+          "turbo_reserve_gb": 2,
+          "turbo_cpu_target": 95,
+          "effective_cpu_threads": 12,
+          "cpu_limit_applied": false,
+          "ram_limit_applied": false,
+          "current_cpu_ceiling_percent": 100,
+          "current_resident_ceiling_gb": null,
+          "priority_below_normal": false,
+          "cpu_limit_scope": "inference_worker_and_children",
+          "ram_limit_scope": "inference_worker_resident_working_set"
+        },
+        "hardware": {
+          "logical_cpus": 12,
+          "total_ram_bytes": 34279620608,
+          "available_ram_bytes": 19547299840,
+          "total_ram_gb": 31.925384521484375,
+          "available_ram_gb": 18.20484161376953,
+          "cpu_limit_supported": true,
+          "ram_limit_supported": true,
+          "platform": "win32",
+          "available_commit_bytes": 18855784448,
+          "commit_limit_bytes": 39379894272,
+          "available_commit_gb": 17.56081771850586,
+          "turbo_supported": true,
+          "ram_limit_scope": "inference_worker_resident_working_set",
+          "cpu_limit_scope": "inference_worker_and_children",
+          "defaults": {
+            "ram_limit_gb": 0,
+            "cpu_percent": 100,
+            "cpu_threads": 0,
+            "turbo_enabled": false,
+            "turbo_reserve_gb": 2,
+            "turbo_cpu_target": 95
+          }
+        },
+        "last_native_runtime": {
+          "python": "3.13.12",
+          "torch": "2.8.0+cu128",
+          "cuda": "12.8"
+        }
+      },
+      "resource_samples": {
+        "worker_cpu_percent": {
+          "count": 1,
+          "arithmetic_mean": 7.52,
+          "min": 7.52,
+          "max": 7.52
+        }
+      },
+      "timing_scope": "wall intervals; nested/concurrent stages overlap and must not be summed",
+      "utilization_scope": "GPU utilization is sampled whole-device/all-processes; means are not time weighted",
+      "quality": null,
+      "engine_context": {
+        "job": "1c17303002b74ed8b5773b8748f3db40",
+        "attempt": 1,
+        "scope": "worker"
+      }
+    },
+    "memory_plan": {
+      "mode": "sequential",
+      "device": "cuda:0",
+      "activation_reserve_bytes": 2147483648,
+      "ram_cache_bytes": 1137675001,
+      "gpu_cache_bytes": 160866710,
+      "vae_resident": true,
+      "prefetch": true,
+      "reason": "Full transformer does not fit with reserve; bounded weight cache"
+    },
+    "output_file_present": true,
+    "output_sha256": "bbe00b1749d3cabb064d73f95417fa1cb302d3607cad65e9e7b0851fa68f8aa1"
+  },
+  "historical_evidence": [
+    {
+      "evidence": "D:\\AI\\VFXStudio\\ollama-validation-20261101\\real-canny.json",
+      "available": true,
+      "status": "passed",
+      "cases": [
+        {
+          "name": "canny_preparation",
+          "status": "passed",
+          "seconds": 208.40332759999728
+        }
+      ],
+      "prompt_versions": [
+        "director-2.0"
+      ],
+      "lexical_summary": {
+        "observed": 3,
+        "matched": 0,
+        "unmatched": [
+          {
+            "case": "canny_preparation",
+            "check": "predominantly English generator prompt"
+          },
+          {
+            "case": "canny_preparation",
+            "check": "blue coat stated"
+          },
+          {
+            "case": "canny_preparation",
+            "check": "key state visible in text"
+          }
+        ],
+        "scope": "Lexical observations do not prove that generated video would satisfy the scene."
+      },
+      "notes": "Earlier policy: actual Canny50/150 passed; generated visual field was still Russian. Not evidence for the final English-field policy."
+    },
+    {
+      "evidence": "D:\\AI\\VFXStudio\\ollama-validation-20261101\\real-tools-and-state.json",
+      "available": true,
+      "status": "failed",
+      "cases": [
+        {
+          "name": "ffmpeg_preparation",
+          "status": "failed",
+          "seconds": 175.59701169999607,
+          "error": "HttpFailure(\"HTTP 400: {'code': 'invalid_preparation', 'detail': 'Invalid typed preparation setting: rotation', 'issues': []}\")",
+          "http_body": {
+            "code": "invalid_preparation",
+            "detail": "Invalid typed preparation setting: rotation",
+            "issues": []
+          }
+        },
+        {
+          "name": "scene_contours",
+          "status": "passed",
+          "seconds": 166.39801350000198
+        },
+        {
+          "name": "flashback",
+          "status": "passed",
+          "seconds": 114.90159459999995
+        },
+        {
+          "name": "unsupported_required_shape",
+          "status": "passed",
+          "seconds": 0.32392759999493137
+        }
+      ],
+      "prompt_versions": [
+        "director-2.0"
+      ],
+      "lexical_summary": {
+        "observed": 6,
+        "matched": 1,
+        "unmatched": [
+          {
+            "case": "scene_contours",
+            "check": "predominantly English generator prompt"
+          },
+          {
+            "case": "scene_contours",
+            "check": "blue coat stated"
+          },
+          {
+            "case": "scene_contours",
+            "check": "key state visible in text"
+          },
+          {
+            "case": "flashback",
+            "check": "predominantly English generator prompt"
+          },
+          {
+            "case": "flashback",
+            "check": "blue coat stated"
+          }
+        ],
+        "scope": "Lexical observations do not prove that generated video would satisfy the scene."
+      },
+      "notes": "Earlier policy: real scene contours and flashback state passed; FFmpeg failed strict typed rotation. Subsequent per-tool producer schema addressed that failure."
+    },
+    {
+      "evidence": "D:\\AI\\VFXStudio\\ollama-validation-20261102\\frozen-final-eval.json",
+      "available": true,
+      "status": "passed",
+      "cases": [
+        {
+          "name": "ffmpeg_preparation",
+          "status": "passed",
+          "seconds": 153.96313390000432
+        },
+        {
+          "name": "canny_preparation",
+          "status": "passed",
+          "seconds": 123.08549960001255
+        }
+      ],
+      "prompt_versions": [
+        "director-2.3"
+      ],
+      "lexical_summary": {
+        "observed": 6,
+        "matched": 4,
+        "unmatched": [
+          {
+            "case": "ffmpeg_preparation",
+            "check": "key state visible in text"
+          },
+          {
+            "case": "canny_preparation",
+            "check": "key state visible in text"
+          }
+        ],
+        "scope": "Lexical observations do not prove that generated video would satisfy the scene."
+      },
+      "notes": "Policy2.3: real typed FFmpeg and Canny passed with English fields, but visual prose still named executed tools. Conditional actual LLM refinement was then added."
+    }
+  ],
+  "limitations": [
+    "A correct structured reply and successful CPU tool execution do not certify cinematic quality or semantic faithfulness.",
+    "Visual refinement detects known executed-tool markers only in the AI visual field; protected author constraint suffixes remain intact.",
+    "The coordinator request is text-only; metadata is not video-pixel analysis.",
+    "Depth estimation, 3D reconstruction, semantic/temporal QA and automatic video repair are not fabricated.",
+    "VACE weights, Ollama runtime and language-model weights are not included in the application package."
+  ],
+  "evidence_directory": "D:\\AI\\VFXStudio\\ollama-validation-20261102"
+}

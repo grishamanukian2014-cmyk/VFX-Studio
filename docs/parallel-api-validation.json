@@ -1,0 +1,144 @@
+{
+  "client_date": "2026-11-03",
+  "version": "2.1.0",
+  "status": "passed_local_validation",
+  "python_suite": {
+    "status": "passed",
+    "run": 449,
+    "skipped": 8,
+    "evidence": "D:\\AI\\VFXStudio\\parallel-api-validation\\all-tests-final.log"
+  },
+  "desktop_actual_exe_sdk": {
+    "status": "passed",
+    "scope": "Actual EXE2.1 + Python SDK, unconfigured review license; no inference/payments",
+    "pid": 13572,
+    "port": 65147,
+    "info": {
+      "product": "VFX Studio AI",
+      "product_version": "2.1.0",
+      "api_version": 1,
+      "base_path": "/api/v1",
+      "auth": {
+        "scheme": "loopback",
+        "token_required": false
+      },
+      "license": {
+        "required": true,
+        "active": false
+      },
+      "links": {
+        "docs": "/api-docs",
+        "openapi": "/openapi.json",
+        "queue": "/api/v1/queue",
+        "jobs": "/api/v1/jobs"
+      },
+      "capabilities": {
+        "managed_uploads": true,
+        "async_jobs": true,
+        "cancellation": true,
+        "resume": true,
+        "idempotency_header": "Idempotency-Key",
+        "source_resolution": "automatic"
+      }
+    },
+    "license_protected_api": true,
+    "offline_docs": true,
+    "typed_openapi": true,
+    "source_package_equal": true,
+    "created_jobs": 0,
+    "source_files": [
+      "api.py",
+      "desktop_contract.py",
+      "core/jobs.py",
+      "core/execution.py",
+      "licensing/desktop.py"
+    ]
+  },
+  "browser_actual_http": {
+    "status": "passed",
+    "scope": "Actual local cloud API and browser; no intercepted responses, no inference submissions, no payment attempts",
+    "account": "browser-1793732505228@example.test",
+    "checks": [
+      "Actual API exposes three cloud plans and the requested $100/$350 one-time desktop prices; landing creates no writes",
+      "Real registration/session/account works, fresh free quota is shown and installer stays private without a license",
+      "Real logout and login round-trip restores the same account",
+      "Actual admin UI reads the configured process slots and idle queue from the real protected endpoint",
+      "Promoted isolated user can persist plan copy through CSRF-protected admin UI/API; original values restored exactly, prices and quotas unchanged",
+      "Actual website landing/studio remain within 390px viewport"
+    ],
+    "javascript_errors": [],
+    "unexpected_http_errors": [],
+    "mutations": [
+      {
+        "method": "POST",
+        "path": "/api/site/v1/auth/register"
+      },
+      {
+        "method": "POST",
+        "path": "/api/site/v1/auth/logout"
+      },
+      {
+        "method": "POST",
+        "path": "/api/site/v1/auth/login"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/site/v1/admin/plans/cloud_creator"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/site/v1/admin/plans/cloud_creator"
+      }
+    ]
+  },
+  "browser_queue_fixture": {
+    "status": "passed",
+    "scope": "TEST-only HTTP fixture; no scheduling, AI inference or payment",
+    "checks": [
+      "Ordinary users see only their queued position and never request administrator worker details",
+      "A started job replaces its queue position with real stage information",
+      "Administrator counters and GPU assignments come from the queue endpoint; labels remain safe text",
+      "Refresh obtains changed slot counts rather than keeping initial values",
+      "Unavailable queue information is marked unknown, with no fabricated zero counts",
+      "Logout clears worker details; the light admin view fits 390px without JavaScript errors"
+    ],
+    "errors": []
+  },
+  "artifacts": {
+    "server": {
+      "path": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\dist\\VFX-Studio-AI-Cloud-2.1.0-Server.zip",
+      "bytes": 781028,
+      "sha256": "b9fb50fa7ccd0409a836996df1ba7daf0be781960b431c03a97d6cbd642b7b26",
+      "files": 118
+    },
+    "desktop": {
+      "path": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\dist\\VFX-Studio-AI-Desktop-2.1.0-Windows.zip",
+      "bytes": 112149085,
+      "sha256": "53ab4c01e4d04fa9d321cb60281145fa0309d6d16737c94f8ee5dfb59a73afdd",
+      "files": 738
+    },
+    "sdk": {
+      "path": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\dist\\VFX-Studio-AI-Python-SDK-0.1.0.zip",
+      "bytes": 30959,
+      "sha256": "58d4926922b2203b2687f73cce6148ac1c3702f6f267b1178785173e913e3f1a",
+      "files": 12
+    }
+  },
+  "server_sources_match_archive": true,
+  "sdk_wheel_sources_match": true,
+  "limitations": [
+    "Parallel native VACE execution on multiple GPUs has not been tested on this single 4GB GPU host.",
+    "Concurrency is verified with actual independent CPU test processes; they do not simulate AI inference.",
+    "The desktop review archive remains unconfigured until the owner pins the site origin/public key.",
+    "Linux Docker/GPU deployment is not tested here; billing stays in test mode."
+  ],
+  "extracted_server_archive": {
+    "status": "passed",
+    "scope": "Extracted delivered ZIP, actual HTTP/SQLite, no inference or payment",
+    "configured_workers": 2,
+    "queue_capacity": 7,
+    "admin_slot_count": 2,
+    "non_admin_job_ids_hidden": true,
+    "light_ui": true
+  }
+}

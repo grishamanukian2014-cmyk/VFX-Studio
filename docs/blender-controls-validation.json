@@ -1,0 +1,141 @@
+{
+  "blender": "5.0.1",
+  "addon_directory": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\blender-controls-build\\addon",
+  "addon_version": [
+    0,
+    3,
+    0
+  ],
+  "depth": {
+    "path": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\blender-controls-build\\validation\\depth.mp4",
+    "samples": {
+      "near": [
+        198,
+        198,
+        198
+      ],
+      "far": [
+        57,
+        57,
+        57
+      ],
+      "background": [
+        0,
+        0,
+        0
+      ]
+    },
+    "near": 1,
+    "far": 10,
+    "range_fixed": true,
+    "encoded": {
+      "width": 96,
+      "height": 64,
+      "fps": 12.0,
+      "frames": 3,
+      "samples": [
+        {
+          "near": [
+            197,
+            197,
+            197
+          ],
+          "far": [
+            57,
+            57,
+            57
+          ],
+          "background": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "near": [
+            183,
+            183,
+            183
+          ],
+          "far": [
+            57,
+            57,
+            57
+          ],
+          "background": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "near": [
+            170,
+            170,
+            170
+          ],
+          "far": [
+            57,
+            57,
+            57
+          ],
+          "background": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "original_scene_restored": true,
+  "cancel_handler_cleanup": true,
+  "tracking": {
+    "path": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\blender-controls-build\\validation\\tracking.json",
+    "fps": 12.0,
+    "frames": [
+      101,
+      103
+    ],
+    "muted_skipped": true,
+    "clip_offset_preserves_marker_frames": true,
+    "source_frame_start": 93,
+    "track_offset": [
+      0.10000000149011612,
+      -0.10000000149011612
+    ],
+    "coordinates": "normalized_top_left",
+    "points": [
+      {
+        "frame": 101,
+        "x": 0.3500000014901161,
+        "y": 0.3500000014901161
+      },
+      {
+        "frame": 103,
+        "x": 0.8500000014901161,
+        "y": 0.8500000014901161
+      }
+    ]
+  },
+  "api": {
+    "depth_asset": "cc460b12fb5d494db93dcae1d2ff2bd9",
+    "tracking_asset": "6384f9f82f16474390053d69ea5c4b13",
+    "operators": true
+  },
+  "date": "2026-10-02",
+  "python_unit_tests": 77,
+  "tracking_ui_tests": 11,
+  "packaged": {
+    "exe_version": "0.3.0",
+    "api_ready": true,
+    "ui_exact_source_match": true,
+    "addon_download_exact_match": true,
+    "addon_sha256": "5b937c162184059306c4e94ddcda270099f5a5d448bb5834aff9d29c05107e24",
+    "deliveries": [
+      "depth",
+      "tracking"
+    ],
+    "restart_depth_tracking_persisted": true
+  }
+}

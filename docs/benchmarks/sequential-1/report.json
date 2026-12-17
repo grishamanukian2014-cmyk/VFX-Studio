@@ -1,0 +1,59 @@
+{
+  "started": 1790614827.570424,
+  "status": "interrupted",
+  "events": [
+    {
+      "type": "start",
+      "elapsed": 0.0006461143493652344,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "resolution",
+      "width": 272,
+      "height": 480,
+      "elapsed": 0.0540769100189209,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Подготовка материалов",
+      "elapsed": 0.06011319160461426,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Загрузка модели",
+      "elapsed": 0.08052253723144531,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    },
+    {
+      "type": "stage",
+      "stage": "Загрузка трансформера на CPU",
+      "component": "transformer",
+      "offload": "sequential",
+      "elapsed": 4.012616395950317,
+      "allocated": 0,
+      "reserved": 0,
+      "peak_allocated": 0,
+      "peak_reserved": 0
+    }
+  ],
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "torch": "2.8.0+cu128",
+  "frames": 1,
+  "steps": 1,
+  "reason": "Stopped after process private commit reached 37850316800 bytes during stock full-checkpoint loading. No CUDA OOM observed.",
+  "observed_private_commit_bytes": 37850316800
+}

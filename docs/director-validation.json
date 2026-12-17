@@ -1,0 +1,638 @@
+{
+  "date": "2026-10-29",
+  "version": "0.8.0",
+  "scope": "First Director MVP over existing VFX Engine; not the complete proposed architecture",
+  "python_suite": {
+    "run": 303,
+    "skipped_ml_dependencies": 8,
+    "seconds": 31.432,
+    "status": "passed"
+  },
+  "javascript_contract_tests": {
+    "status": "passed",
+    "scope": "Existing test_*.cjs scripts"
+  },
+  "browser_fixture": {
+    "status": "passed",
+    "checks": 9,
+    "scope": "Actual Edge browser with TEST-ONLY HTTP protocol fixture; no AI/video inference",
+    "viewports": [
+      {
+        "width": 1420,
+        "height": 1050,
+        "horizontalOverflow": false,
+        "screenshot": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\director-validation\\browser\\director-1420.png"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "horizontalOverflow": false,
+        "screenshot": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\director-validation\\browser\\director-390.png"
+      }
+    ]
+  },
+  "browser_actual_api": {
+    "status": "passed",
+    "checks": [
+      "Main application link opens director page; real SQLite stores raw screenplay, entities and shot selection",
+      "Browser reload restores draft; concurrent tab gets real revision conflict without losing its text",
+      "Real compiler stores immutable manual plan; actual native T5 tokenizer checked budget before video generation",
+      "New author edit invalidates old plan before execution"
+    ],
+    "scope": "Real isolated Studio API, SQLite revisions and actual native tokenizer; no mocked requests and no AI/video inference",
+    "javascript_errors": []
+  },
+  "browser_frozen_api": {
+    "status": "passed",
+    "checks": [
+      "Main application link opens director page; real SQLite stores raw screenplay, entities and shot selection",
+      "Browser reload restores draft; concurrent tab gets real revision conflict without losing its text",
+      "Real compiler stores immutable manual plan; actual native T5 tokenizer checked budget before video generation",
+      "New author edit invalidates old plan before execution"
+    ],
+    "scope": "Real isolated Studio API, SQLite revisions and actual native tokenizer; no mocked requests and no AI/video inference",
+    "javascript_errors": []
+  },
+  "packaged_source_hashes": [
+    {
+      "path": "src\\api.py",
+      "sha256": "8FBB86CF7B5666E3C9FE9359C90C422FC50F60E9DE8F46042981BA1063D9CFAF",
+      "packaged_sha256": "8FBB86CF7B5666E3C9FE9359C90C422FC50F60E9DE8F46042981BA1063D9CFAF",
+      "equal": true
+    },
+    {
+      "path": "src\\director_api.py",
+      "sha256": "421A3A3061F281630601DC930D07100BCD4F58EB2562DCCDB42EBB529C8DACA2",
+      "packaged_sha256": "421A3A3061F281630601DC930D07100BCD4F58EB2562DCCDB42EBB529C8DACA2",
+      "equal": true
+    },
+    {
+      "path": "src\\orchestration\\service.py",
+      "sha256": "C6FD0AB8B1512F50129791215CFAE2DF50B7ACD03511916BB69EDDA95C91961F",
+      "packaged_sha256": "C6FD0AB8B1512F50129791215CFAE2DF50B7ACD03511916BB69EDDA95C91961F",
+      "equal": true
+    },
+    {
+      "path": "src\\orchestration\\compiler.py",
+      "sha256": "1BD1B8FCC8A61CBF5B56F8E7AFE4AE7F8794FDF735549145CA446F338C2C85EF",
+      "packaged_sha256": "1BD1B8FCC8A61CBF5B56F8E7AFE4AE7F8794FDF735549145CA446F338C2C85EF",
+      "equal": true
+    },
+    {
+      "path": "src\\orchestration\\planners.py",
+      "sha256": "EDA7941A6CF44D0425B00A7D0D8647B3EE05CCA3CA5695F5F02C3384274DB57E",
+      "packaged_sha256": "EDA7941A6CF44D0425B00A7D0D8647B3EE05CCA3CA5695F5F02C3384274DB57E",
+      "equal": true
+    },
+    {
+      "path": "src\\world\\store.py",
+      "sha256": "E7054096C7452B332A4D191E83177BF24A85D9E079CF614AA9390865514FD1C6",
+      "packaged_sha256": "E7054096C7452B332A4D191E83177BF24A85D9E079CF614AA9390865514FD1C6",
+      "equal": true
+    },
+    {
+      "path": "src\\world\\validation.py",
+      "sha256": "2E5709D318DF893E7178278971B648B9C8C10585AF3FBCEB78ED5DC9B567ECB9",
+      "packaged_sha256": "2E5709D318DF893E7178278971B648B9C8C10585AF3FBCEB78ED5DC9B567ECB9",
+      "equal": true
+    },
+    {
+      "path": "src\\scene_geometry\\renderer.py",
+      "sha256": "C809E21E813F36A55E3F0480D898115E3A641463D717E4D115902FD7E3DA822C",
+      "packaged_sha256": "C809E21E813F36A55E3F0480D898115E3A641463D717E4D115902FD7E3DA822C",
+      "equal": true
+    },
+    {
+      "path": "src\\models\\vace_skyreels\\prompt_budget.py",
+      "sha256": "3FFF13DC84DA5657811FEE62C69E605DF462D23028E18865BFA57E4F9B5A6E51",
+      "packaged_sha256": "3FFF13DC84DA5657811FEE62C69E605DF462D23028E18865BFA57E4F9B5A6E51",
+      "equal": true
+    },
+    {
+      "path": "src\\models\\vace_skyreels\\memory_manager.py",
+      "sha256": "FDBDBDC5124F24BFD1F5586C9ADBAC544D42DCE2D9752A56BF5646331D9193A6",
+      "packaged_sha256": "FDBDBDC5124F24BFD1F5586C9ADBAC544D42DCE2D9752A56BF5646331D9193A6",
+      "equal": true
+    },
+    {
+      "path": "web\\director.html",
+      "sha256": "5DCCC04CD68E214B37CF3F6B881D53D38D1A69D10AB0FB3956D8270EC7DA5E50",
+      "packaged_sha256": "5DCCC04CD68E214B37CF3F6B881D53D38D1A69D10AB0FB3956D8270EC7DA5E50",
+      "equal": true
+    },
+    {
+      "path": "web\\director.js",
+      "sha256": "F80AD5D78345BD3B913F21B04A0C68D21C67FFDDE5509F28DF61E89CF3326304",
+      "packaged_sha256": "F80AD5D78345BD3B913F21B04A0C68D21C67FFDDE5509F28DF61E89CF3326304",
+      "equal": true
+    },
+    {
+      "path": "web\\director.css",
+      "sha256": "16821287986C78A4D388B111A22A46D201E08128AE2B21C5E57F617A47E4EAA3",
+      "packaged_sha256": "16821287986C78A4D388B111A22A46D201E08128AE2B21C5E57F617A47E4EAA3",
+      "equal": true
+    }
+  ],
+  "exe_sha256": "39bd174fd5a74dccc348a5cc3c2d1a942a7bd908742171d0db784eb3e535317f",
+  "real_native_smoke": {
+    "status": "passed",
+    "scope": "Real frozen EXE -> SQLite -> CPU geometry/FFmpeg edges -> native VACE -> MP4",
+    "parameters": "64x64, one frame, one denoising step, FP16, guidance1, seed42",
+    "elapsed_seconds": 477.11933040618896,
+    "project_id": "97644713f5834f5d858b0c9ae4d2bf69",
+    "plan_id": "7e2c0f08feca4ddc9162bcf3c6fe9d1c",
+    "job_id": "b76553e95b054bf28750b3363cb79317",
+    "token_budget": {
+      "fits": true,
+      "limit": 512,
+      "negative_tokens": 1,
+      "prompt_sha256": "28333a7e073d1d9f4ffe81349c16a2748c8a85ce1b46bf6bf3c31effe09b916e",
+      "status": "checked",
+      "tokens": 13
+    },
+    "decoded_video": {
+      "width": 64,
+      "height": 64,
+      "frames": 1,
+      "fps": 24.0,
+      "bytes": 1774,
+      "sha256": "1123f1b92d8eee371afc6184ed7b5ced2bafda60579f87a0a0ee0c797249f16c"
+    },
+    "memory_plan": {
+      "mode": "sequential",
+      "device": "cuda:0",
+      "activation_reserve_bytes": 2147483648,
+      "ram_cache_bytes": 1539182329,
+      "gpu_cache_bytes": 160866710,
+      "vae_resident": true,
+      "prefetch": true,
+      "reason": "Full transformer does not fit with reserve; bounded weight cache"
+    },
+    "benchmark_summary": {
+      "format": "vfx-benchmark",
+      "version": 1,
+      "status": "completed",
+      "workload": {
+        "spec": {
+          "backend": "vace-local",
+          "prompt": "Действие: A red sphere in a dark studio.",
+          "negative_prompt": "",
+          "inputs": {
+            "references": [],
+            "controls": {
+              "edges": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\director-validation\\packaged\\data\\media\\b680d5ae839741d293d512a9b20bb351.mp4"
+            }
+          },
+          "width": 64,
+          "height": 64,
+          "frames": 1,
+          "match_source": true,
+          "fps": 24.0,
+          "steps": 1,
+          "guidance": 1.0,
+          "seed": 42,
+          "black_generates": true,
+          "options": {}
+        },
+        "backend": {
+          "provider": "vace_skyreels",
+          "config": {
+            "checkpoint": "D:/AI/Models/VACE_Skyreels_V3_R2V_Merge/wan-14B_vace_skyreels_v3_R2V_fp16_v1.safetensors",
+            "components": "D:/AI/Models/Wan2.1-VACE-14B-Diffusers",
+            "dtype": "float16",
+            "cpu_offload": true,
+            "offload_mode": "adaptive",
+            "cache_dir": "D:/AI/VFXStudio/director-validation-cache"
+          }
+        },
+        "fingerprints": {
+          "inputs": [
+            {
+              "path": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\director-validation\\packaged\\data\\media\\b680d5ae839741d293d512a9b20bb351.mp4",
+              "kind": "file",
+              "size": 1565,
+              "mtime_ns": 1793287006482154700
+            }
+          ],
+          "model": [
+            {
+              "path": "D:\\AI\\Models\\VACE_Skyreels_V3_R2V_Merge\\wan-14B_vace_skyreels_v3_R2V_fp16_v1.safetensors",
+              "kind": "file",
+              "size": 34679965944,
+              "mtime_ns": 1790082413275877000
+            },
+            {
+              "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers",
+              "kind": "directory",
+              "size": 4096,
+              "mtime_ns": 1790083677385784300,
+              "files": [
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\.gitignore",
+                  "size": 1,
+                  "mtime_ns": 1790082415069337100
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\model_index.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082415936911500
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\scheduler\\scheduler_config.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416033780600
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\config.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416099057800
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\model-00001-of-00003.safetensors.metadata",
+                  "size": 128,
+                  "mtime_ns": 1790083677386785500
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\model-00002-of-00003.safetensors.metadata",
+                  "size": 128,
+                  "mtime_ns": 1790083604840235900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\model-00003-of-00003.safetensors.metadata",
+                  "size": 128,
+                  "mtime_ns": 1790082842889720400
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\text_encoder\\model.safetensors.index.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416018795000
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\tokenizer\\special_tokens_map.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416043781800
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\tokenizer\\spiece.model.metadata",
+                  "size": 127,
+                  "mtime_ns": 1790082420568897800
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\tokenizer\\tokenizer.json.metadata",
+                  "size": 127,
+                  "mtime_ns": 1790082443532365700
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\tokenizer\\tokenizer_config.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416633676400
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\transformer\\config.json.metadata",
+                  "size": 103,
+                  "mtime_ns": 1790082416653645200
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\vae\\config.json.metadata",
+                  "size": 104,
+                  "mtime_ns": 1790082416707921900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\.cache\\huggingface\\download\\vae\\diffusion_pytorch_model.safetensors.metadata",
+                  "size": 128,
+                  "mtime_ns": 1790082651132424000
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\model_index.json",
+                  "size": 408,
+                  "mtime_ns": 1790082415928588600
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\scheduler\\scheduler_config.json",
+                  "size": 751,
+                  "mtime_ns": 1790082416033780600
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\config.json",
+                  "size": 850,
+                  "mtime_ns": 1790082416089081200
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\model-00001-of-00003.safetensors",
+                  "size": 4935812536,
+                  "mtime_ns": 1790083677384783800
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\model-00002-of-00003.safetensors",
+                  "size": 4983103192,
+                  "mtime_ns": 1790083604837235000
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\model-00003-of-00003.safetensors",
+                  "size": 1442935480,
+                  "mtime_ns": 1790082842884691300
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\text_encoder\\model.safetensors.index.json",
+                  "size": 22476,
+                  "mtime_ns": 1790082416008811200
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\tokenizer\\special_tokens_map.json",
+                  "size": 7079,
+                  "mtime_ns": 1790082416038805600
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\tokenizer\\spiece.model",
+                  "size": 4548313,
+                  "mtime_ns": 1790082420565897500
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\tokenizer\\tokenizer.json",
+                  "size": 16837459,
+                  "mtime_ns": 1790082443530273400
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\tokenizer\\tokenizer_config.json",
+                  "size": 61786,
+                  "mtime_ns": 1790082416628669900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\transformer\\config.json",
+                  "size": 610,
+                  "mtime_ns": 1790082416648679900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\vae\\config.json",
+                  "size": 724,
+                  "mtime_ns": 1790082416707921900
+                },
+                {
+                  "path": "D:\\AI\\Models\\Wan2.1-VACE-14B-Diffusers\\vae\\diffusion_pytorch_model.safetensors",
+                  "size": 507591892,
+                  "mtime_ns": 1790082651129312300
+                }
+              ]
+            }
+          ]
+        },
+        "resume": false
+      },
+      "wall_seconds": 465.29736570000387,
+      "stages": {},
+      "counters": {},
+      "resource_peaks": {
+        "resident_ram_mb": 1583.0,
+        "peak_resident_ram_mb": 11938.61,
+        "private_commit_mb": 4090.21
+      },
+      "metadata": {
+        "resource_policy": {
+          "ram_limit_gb": 0,
+          "cpu_percent": 100,
+          "cpu_threads": 0,
+          "turbo_enabled": false,
+          "turbo_reserve_gb": 2,
+          "turbo_cpu_target": 95,
+          "effective_cpu_threads": 12,
+          "cpu_limit_applied": false,
+          "ram_limit_applied": false,
+          "current_cpu_ceiling_percent": 100,
+          "current_resident_ceiling_gb": null,
+          "priority_below_normal": false,
+          "cpu_limit_scope": "inference_worker_and_children",
+          "ram_limit_scope": "inference_worker_resident_working_set"
+        },
+        "hardware": {
+          "logical_cpus": 12,
+          "total_ram_bytes": 34279620608,
+          "available_ram_bytes": 21219655680,
+          "total_ram_gb": 31.925384521484375,
+          "available_ram_gb": 19.762344360351562,
+          "cpu_limit_supported": true,
+          "ram_limit_supported": true,
+          "platform": "win32",
+          "available_commit_bytes": 20490977280,
+          "commit_limit_bytes": 39379894272,
+          "available_commit_gb": 19.083709716796875,
+          "turbo_supported": true,
+          "ram_limit_scope": "inference_worker_resident_working_set",
+          "cpu_limit_scope": "inference_worker_and_children",
+          "defaults": {
+            "ram_limit_gb": 0,
+            "cpu_percent": 100,
+            "cpu_threads": 0,
+            "turbo_enabled": false,
+            "turbo_reserve_gb": 2,
+            "turbo_cpu_target": 95
+          }
+        },
+        "last_native_runtime": {
+          "python": "3.13.12",
+          "torch": "2.8.0+cu128",
+          "cuda": "12.8"
+        }
+      },
+      "resource_samples": {
+        "worker_cpu_percent": {
+          "count": 1,
+          "arithmetic_mean": 6.45,
+          "min": 6.45,
+          "max": 6.45
+        }
+      },
+      "timing_scope": "wall intervals; nested/concurrent stages overlap and must not be summed",
+      "utilization_scope": "GPU utilization is sampled whole-device/all-processes; means are not time weighted",
+      "quality": null,
+      "engine_context": {
+        "job": "b76553e95b054bf28750b3363cb79317",
+        "attempt": 1,
+        "scope": "worker"
+      }
+    },
+    "benchmark": {
+      "format": "vfx-benchmark",
+      "version": 1,
+      "status": "completed",
+      "workload": {
+        "backend": "vace_skyreels",
+        "prompt": "Действие: A red sphere in a dark studio.",
+        "negative_prompt": "",
+        "width": 64,
+        "height": 64,
+        "frames": 1,
+        "steps": 1,
+        "seed": 42,
+        "guidance": 1.0,
+        "dtype": "float16",
+        "inputs": "54499058ab766a6ec1ed1d49b3d698ca2e4e1fe2797fb2a73858b37d7f5d01ad",
+        "model": "7c65e95686e7e59b369ca549e06b55591461ef67fb8e067f361d28a7a7381c1f"
+      },
+      "wall_seconds": 429.05582629999844,
+      "stages": {
+        "prompt_encoding": {
+          "calls": 1,
+          "wall_seconds": 133.55919079999876,
+          "failures": 0
+        },
+        "conditioning_preprocess": {
+          "calls": 1,
+          "wall_seconds": 0.04319789999863133,
+          "failures": 0
+        },
+        "vae_encode": {
+          "calls": 2,
+          "wall_seconds": 1.884046600003785,
+          "failures": 0
+        },
+        "conditioning_vae": {
+          "calls": 1,
+          "wall_seconds": 2.928235500003211,
+          "failures": 0
+        },
+        "conditioning_masks": {
+          "calls": 1,
+          "wall_seconds": 0.04112170000007609,
+          "failures": 0
+        },
+        "noise_latents": {
+          "calls": 1,
+          "wall_seconds": 0.0004685000021709129,
+          "failures": 0
+        },
+        "transformer": {
+          "calls": 1,
+          "wall_seconds": 291.63584080000146,
+          "failures": 0
+        },
+        "scheduler_step": {
+          "calls": 1,
+          "wall_seconds": 0.19923410000046715,
+          "failures": 0
+        },
+        "vae_decode": {
+          "calls": 1,
+          "wall_seconds": 0.44380910000472795,
+          "failures": 0
+        }
+      },
+      "counters": {
+        "transfer.weights.cpu_to_cuda": {
+          "count": 1,
+          "bytes": 34734209152
+        }
+      },
+      "resource_peaks": {},
+      "metadata": {
+        "memory_plan": {
+          "mode": "sequential",
+          "device": "cuda:0",
+          "activation_reserve_bytes": 2147483648,
+          "ram_cache_bytes": 1539182329,
+          "gpu_cache_bytes": 160866710,
+          "vae_resident": true,
+          "prefetch": true,
+          "reason": "Full transformer does not fit with reserve; bounded weight cache"
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "capability": [
+            7,
+            5
+          ],
+          "bf16_native": false
+        },
+        "weight_cache_total": {
+          "requests": 1331,
+          "ram_hits": 545,
+          "gpu_hits": 164,
+          "source_reads": 1331,
+          "source_bytes": 34734209152,
+          "h2d_bytes": 34734209152,
+          "h2d_avoided_bytes": 0,
+          "prefetch_submitted": 709,
+          "prefetch_used": 704,
+          "prefetch_pin_failures": 0,
+          "gpu_evictions": 0,
+          "ram_evictions": 0,
+          "disk_reads": 1331,
+          "disk_read_bytes": 34679793792,
+          "disk_read_seconds": 258.5623555999773,
+          "ram_cache_bytes": 1504835712,
+          "gpu_cache_bytes": 160860288,
+          "ram_budget_bytes": 1539182329,
+          "gpu_budget_bytes": 160866710,
+          "pinned_staging_bytes": 128,
+          "ram_pressure_latched": false,
+          "prefetch_enabled": true
+        },
+        "weight_cache_window": {
+          "requests": 1331,
+          "ram_hits": 545,
+          "gpu_hits": 164,
+          "source_reads": 1331,
+          "source_bytes": 34734209152,
+          "h2d_bytes": 34734209152,
+          "h2d_avoided_bytes": 0
+        },
+        "conditioning_cache": {
+          "hits": 0,
+          "misses": 3,
+          "cpu_size": 0,
+          "gpu_size": 4210688,
+          "h2d_bytes": 0,
+          "d2h_bytes": 4210688,
+          "disk_hits": 0,
+          "disk_misses": 1,
+          "vae_hits": 0,
+          "dirty_frames": 0,
+          "vae_disk_hits": 0,
+          "vae_disk_misses": 2
+        }
+      },
+      "resource_samples": {},
+      "timing_scope": "wall intervals; nested/concurrent stages overlap and must not be summed",
+      "utilization_scope": "GPU utilization is sampled whole-device/all-processes; means are not time weighted",
+      "quality": null,
+      "runtime": {
+        "python": "3.13.12",
+        "torch": "2.8.0+cu128",
+        "cuda": "12.8"
+      },
+      "profiling": {
+        "cuda_events": false,
+        "kineto_trace": null
+      },
+      "cuda_stage_intervals": null,
+      "cuda_memory": {
+        "allocated_bytes": 704537088,
+        "reserved_bytes": 1061158912,
+        "peak_allocated_bytes": 1016538624,
+        "peak_reserved_bytes": 1061158912,
+        "device": 0,
+        "scope": "native worker Torch allocator, current CUDA device"
+      },
+      "kernel_profile": null,
+      "engine_context": {
+        "job": "b76553e95b054bf28750b3363cb79317",
+        "window": 1,
+        "attempt": 1
+      }
+    },
+    "output": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\director-validation\\packaged\\native-result.mp4"
+  },
+  "ollama": {
+    "service_available": false,
+    "real_model_inference": "not_run",
+    "protocol_tests": "passed against explicitly test-only HTTP daemon",
+    "weights_downloaded": false,
+    "launcher": "start_ollama.ps1; parsed, actual daemon not launched"
+  },
+  "limitations": [
+    "Tiny native smoke does not validate cinematic quality or long shots.",
+    "Semantic/temporal QA and automatic repair remain not_evaluated.",
+    "New 3D scene geometry/camera exporter is not yet connected to Blender UI.",
+    "No real Ollama inference was possible with the currently absent runtime/models."
+  ],
+  "evidence_directory": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\director-validation"
+}

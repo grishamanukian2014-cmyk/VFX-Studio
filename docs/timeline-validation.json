@@ -1,0 +1,64 @@
+{
+  "date": "2026-09-30",
+  "status": "completed",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "torch": "2.8.0+cu128",
+  "timeline": {
+    "frames": 6,
+    "fps": 6.0,
+    "chunk_frames": 5,
+    "chunks": 2,
+    "overlap": 1
+  },
+  "resolution": [
+    64,
+    48
+  ],
+  "steps_per_chunk": 1,
+  "guidance": 1,
+  "appearance_reference": true,
+  "end_frame": true,
+  "elapsed_seconds": 718.309149980545,
+  "peak_allocated_bytes": 330101760,
+  "peak_reserved_bytes": 444596224,
+  "peak_working_set_bytes": 11655274496,
+  "peak_private_commit_bytes": 18400653312,
+  "decoded_frames": 6,
+  "decoded_fps": 6.0,
+  "distinct_decoded_frames": 6,
+  "decoded_pixel_stats": [
+    [
+      0,
+      159,
+      27.491994140491485
+    ],
+    [
+      0,
+      96,
+      25.326709839767876
+    ],
+    [
+      0,
+      255,
+      78.69366738361808
+    ],
+    [
+      0,
+      255,
+      78.42564288217584
+    ],
+    [
+      0,
+      255,
+      77.442579549416
+    ],
+    [
+      0,
+      234,
+      45.34928859775432
+    ]
+  ],
+  "result_sha256": "76af20f80be9edff68c452afdd1093e5233a35755f68ff96714b10e2137dbb2e",
+  "raw_report": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\work\\timeline-smoke\\run\\report.json",
+  "quality_validation": "UNKNOWN: tiny one-step synthetic-input smoke test only"
+}

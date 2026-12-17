@@ -1,0 +1,27 @@
+{
+  "components": [
+    {
+      "repo": "MiniMaxAI/MiniMax-H3",
+      "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+      "bytes": 144051157680,
+      "missing_bytes": 144051157680,
+      "files": 61
+    },
+    {
+      "repo": "alibaba-pai/MiniMax-H3-Fun-Controlnet-Union-2.0",
+      "revision": "7d2c95de2e351ed6a0b360af45f62daa04c26f88",
+      "bytes": 13551667086,
+      "missing_bytes": 13551667086,
+      "files": 3
+    }
+  ],
+  "drives": {
+    "D:\\": {
+      "missing_bytes": 157602824766,
+      "free_bytes": 131502993408,
+      "reserve_bytes": 5368709120,
+      "sufficient": false
+    }
+  },
+  "sufficient": false
+}

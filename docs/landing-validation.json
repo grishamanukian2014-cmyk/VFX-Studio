@@ -1,0 +1,94 @@
+{
+  "client_date": "2026-11-03",
+  "version": "2.1.1",
+  "status": "passed_local_website_validation",
+  "actual_landing_http_browser": {
+    "status": "passed",
+    "scope": "Actual local Cloud HTTP, no intercepted responses, no accounts/payments/inference",
+    "version": "2.1.1",
+    "checks": [
+      "Light editorial homepage serves the original optimized hero and identifies it as concept art",
+      "In-page model navigation scrolls without changing SPA route",
+      "Mask/depth/edges illustrations update labels, focus and ARIA selection with mouse and keyboard",
+      "FAQ works without server writes and pricing/free allowance come from the actual catalog",
+      "390px homepage/studio fit the viewport; primary CTA opens the existing studio without starting a job"
+    ],
+    "javascript_errors": [],
+    "unexpected_http_errors": [],
+    "mutations": []
+  },
+  "test_only_ui_regressions": {
+    "status": "passed",
+    "scope": "TEST-only HTTP fixture; no real payment, video or AI model",
+    "checks": [
+      "Initial page load creates no accounts, payments or AI jobs",
+      "Light theme presents the actual VACE/SkyReels model with primary link and explicitly illustrative scene",
+      "Three cloud plans and two one-time desktop licenses reflect server prices; disconnected payment is disabled",
+      "Asset filenames remain text; server-provided markup cannot create executable elements",
+      "Explicit generation sends uploaded IDs, requested duration, idempotency key and CSRF token",
+      "Completed free job exposes preview, hides original download and respects exhausted quota",
+      "Administrator writes exact integer cents and quotas to actual endpoint; free price stays zero",
+      "Home and studio fit a 390px viewport without horizontal overflow"
+    ],
+    "javascript_errors": []
+  },
+  "actual_account_admin_browser": {
+    "status": "passed",
+    "scope": "Actual local cloud API and browser; no intercepted responses, no inference submissions, no payment attempts",
+    "account": "browser-1793734050509@example.test",
+    "checks": [
+      "Actual API exposes three cloud plans and the requested $100/$350 one-time desktop prices; landing creates no writes",
+      "Real registration/session/account works, fresh free quota is shown and installer stays private without a license",
+      "Real logout and login round-trip restores the same account",
+      "Actual admin UI reads the configured process slots and idle queue from the real protected endpoint",
+      "Promoted isolated user can persist plan copy through CSRF-protected admin UI/API; original values restored exactly, prices and quotas unchanged",
+      "Actual website landing/studio remain within 390px viewport"
+    ],
+    "javascript_errors": [],
+    "unexpected_http_errors": [],
+    "mutations": [
+      {
+        "method": "POST",
+        "path": "/api/site/v1/auth/register"
+      },
+      {
+        "method": "POST",
+        "path": "/api/site/v1/auth/logout"
+      },
+      {
+        "method": "POST",
+        "path": "/api/site/v1/auth/login"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/site/v1/admin/plans/cloud_creator"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/site/v1/admin/plans/cloud_creator"
+      }
+    ]
+  },
+  "references_scope": "Four owner-provided saved HTML files parsed as untrusted design references; scripts not executed; no competitor assets copied.",
+  "reference_analysis_evidence": "D:\\AI\\VFXStudio\\landing-reference-validation\\reference-structure.json",
+  "hero": {
+    "source": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\cloud_web\\assets\\vfx-vision-hero-v3.png",
+    "source_sha256": "425c9c0f69a6d612bc9c9b526976c527119c29f6d7da8b714dcb7e5929e80225",
+    "web_image": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\cloud_web\\assets\\vfx-vision-hero-v3.webp",
+    "web_bytes": 266644,
+    "created_with": "built-in imagegen",
+    "scope": "Original concept art, not a VACE inference result",
+    "prompt_document": "docs/landing-assets.md"
+  },
+  "archive": {
+    "path": "C:\\Users\\Гриша\\Documents\\Codex\\2026-09-28\\new-chat\\outputs\\VFXEngine\\dist\\VFX-Studio-AI-Cloud-2.1.1-Server.zip",
+    "bytes": 3513850,
+    "sha256": "0420bdd5d5de50a7119670a1daeb0562a3a7ad8039da86bf28ec2bb6f8dbafa7",
+    "source_files_match": true,
+    "files": 125
+  },
+  "server_regressions": {
+    "scope": "21 test_cloud*.py tests passed; no new inference or payment attempted"
+  },
+  "limits": "Local validation only; production deployment, real payments and VACE quality are not certified by these UI checks."
+}

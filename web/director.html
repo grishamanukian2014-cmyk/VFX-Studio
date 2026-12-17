@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VFX Studio</title>
+  <link rel="icon" href="/assets/vfx-studio-ai.ico">
+  <link rel="stylesheet" href="/director.css">
+  <script src="/director.js" defer></script>
+<link rel="stylesheet" href="/appearance.css">
+<script src="/appearance.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/#/studio"><span class="logo"><img src="/assets/vfx-studio-ai.png" alt=""></span><span class="brand-lockup"><span>VFX Studio</span><span class="company-credit">by <img src="/assets/viesta-logo.png" alt="Viesta"></span></span></a>
+  <a class="back" href="/#/studio">← Студия</a>
+</header>
+<div class="workspace">
+  <aside class="sidebar" aria-label="Проекты и версии">
+    <button id="new-project" class="primary" type="button">＋ Новый проект</button>
+    <h2>Проекты</h2><div id="project-list" class="nav-list"><p class="muted">Загрузка…</p></div>
+    <div class="sidebar-heading"><h2>Версии</h2><button id="reload-project" type="button" class="quiet" title="Прочитать текущую сохранённую версию">Обновить</button></div>
+    <div id="revision-list" class="nav-list"><p class="muted">Появятся после сохранения.</p></div>
+  </aside>
+  <main>
+    <div class="intro"><div><p class="eyebrow">АВТОРСКИЙ ПРОЕКТ</p><h1>Замысел, мир и сцены</h1><p class="muted">Сохраните сценарий целиком. Для генерации выберите конкретный план и проверьте подготовленное задание.</p></div><button id="save-project" class="primary" type="button">Сохранить версию</button></div>
+    <div id="notice" class="notice" role="status" aria-live="polite">Соединение с движком…</div>
+    <section class="panel">
+      <div class="panel-heading"><h2>Авторский замысел</h2><span id="revision-label" class="badge">Новый проект</span></div>
+      <label>Название проекта<input id="project-title" maxlength="256" placeholder="Название фильма или эпизода" autocomplete="off"></label>
+      <label>Сценарий<textarea id="project-script" rows="7" maxlength="1000000" placeholder="События, действия, диалоги и важные авторские уточнения. Исходный текст сохранится полностью."></textarea></label>
+      <div class="two-columns"><label>Мир и его правила<textarea id="project-world" rows="4" maxlength="500000" placeholder="Место, эпоха, законы мира, связи и неизменные детали"></textarea></label><label>Визуальный стиль<textarea id="project-style" rows="4" maxlength="64000" placeholder="Свет, атмосфера, материалы, эстетика и референсы"></textarea></label></div>
+    </section>
+    <div class="two-columns content-columns">
+      <section class="panel">
+        <div class="panel-heading"><h2>Персонажи и объекты</h2><button id="add-entity" type="button">＋ Добавить</button></div>
+        <p class="muted">Участники мира сохраняют свою идентичность между планами. Для каждого плана выберите, кто в нём виден.</p>
+        <div id="entity-list" class="entity-list"></div>
+        <details><summary>Факты и изменения по времени истории</summary><p class="muted">JSON-массив фактов. <code>source: director</code> — указание режиссёра; analysis и assumption не становятся каноном автоматически. Диапазон story_from / story_to включителен.</p><textarea id="facts-json" class="code" rows="9" spellcheck="false" aria-label="Факты мира в JSON"></textarea></details>
+        <details><summary>3D-сцена и привязанные контуры</summary><p class="muted">Импортируйте manifest VFX Studio с реальной геометрией, камерами и линиями. 2D-трекинг и обычное видео не заменяют 3D-сцену.</p><label class="file-label">Импортировать JSON сцены<input id="scene-file" type="file" accept=".json,application/json"></label><textarea id="scene-json" class="code" rows="9" spellcheck="false" aria-label="Manifest 3D-сцены в JSON"></textarea><p id="scene-summary" class="muted"></p></details>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><h2>План сцены</h2><button id="add-shot" type="button">＋ Добавить</button></div>
+        <div class="shot-picker"><select id="shot-picker" aria-label="Выбрать план"></select><button id="remove-shot" class="quiet" type="button">Удалить</button></div>
+        <fieldset id="shot-editor">
+          <div class="two-columns"><label>Название<input id="shot-title" maxlength="256" placeholder="Крупный план героя"></label><label>Момент истории<input id="shot-time" type="number" step="1" value="0"></label></div>
+          <label>Действие в этом плане<textarea id="shot-brief" rows="5" maxlength="32000" placeholder="Опишите видимое действие, композицию и авторские требования. В ручном режиме это обязательное описание."></textarea></label>
+          <label>Видимые участники</label><div id="shot-entities" class="check-list"></div>
+          <label>Управление генерацией<select id="conditioning"><option value="none">Текст и референсы</option><option value="auto">Выбор условий через AI</option><option value="source">Исходное видео и маска</option><option value="depth">Глубина</option><option value="edges">Контуры</option></select></label>
+          <div class="two-columns"><label>Исходное видео<select id="material-source"></select></label><label>Маска<select id="material-mask"></select></label><label>Видео глубины<select id="material-depth"></select></label><label>Видео контуров<select id="material-edges"></select></label></div>
+          <label>Изображения-референсы<select id="material-references" multiple size="3"></select></label>
+          <label>Конечный кадр<select id="material-end-frame"></select></label>
+          <p class="muted">Текущий VACE использует исходник или один control-поток. 3D-сцена сохраняет геометрию и камеры; подготовленный управляющий ролик выбирается отдельно.</p>
+          <details><summary>Камера и кадр 3D-сцены</summary><div class="two-columns"><label>Камера<select id="shot-camera"></select></label><label>Кадр сцены<input id="shot-frame" type="number" step="1" placeholder="Из manifest"></label></div></details>
+          <details><summary>Ограничения режиссёра</summary><p class="muted">Отключение убирает соответствующее условие. «Обязательно» требует проверяемой поддержки генератора.</p><div id="constraint-list" class="constraint-list"></div><details><summary>Полные ограничения, включая отдельные объекты</summary><textarea id="constraints-json" class="code" rows="8" spellcheck="false" aria-label="Ограничения плана в JSON"></textarea></details></details>
+        </fieldset>
+        <details class="upload-material"><summary>Импортировать материал</summary><div class="two-columns"><label>Назначение<select id="upload-role"><option value="source">Исходник</option><option value="mask">Маска</option><option value="depth">Глубина</option><option value="edges">Контуры</option><option value="reference">Референс</option><option value="end_frame">Конечный кадр</option></select></label><label>Файл<input id="upload-file" type="file" accept="video/*,image/*"></label></div><button id="upload-material" type="button">Импортировать</button></details>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="panel-heading"><h2>Подготовить задание генератору</h2><span id="planner-status" class="badge">Проверка AI…</span></div>
+      <div class="planner-grid"><label>Планировщик<select id="planner"><option value="manual">Ручной — явные данные проекта</option><option value="ollama">AI · Ollama</option></select></label><label>Модель AI<select id="planner-model"><option value="">Не выбрана</option></select></label><button id="refresh-planner" class="quiet" type="button">Обновить модели</button></div>
+      <p id="planner-help" class="muted">Ручной режим собирает заданные сведения и не интерпретирует сценарий как нейросеть.</p>
+      <button id="release-planner" class="quiet" type="button" hidden>Повторить выгрузку Ollama</button>
+      <details><summary>Параметры генерации</summary><div class="settings-grid"><label>Шаги<input id="setting-steps" type="number" min="1" max="100" value="30"></label><label>Guidance<input id="setting-guidance" type="number" min="1" max="20" step="0.1" value="5"></label><label>Seed<input id="setting-seed" type="number" min="-1" step="1" value="-1"></label><label>Ширина<input id="setting-width" type="number" min="16" max="1920" step="16" value="832"></label><label>Высота<input id="setting-height" type="number" min="16" max="1920" step="16" value="480"></label><label>Кадры<input id="setting-frames" type="number" min="1" value="81"></label><label>FPS<input id="setting-fps" type="number" min="1" max="240" step="0.001" value="16"></label></div><label class="check"><input id="setting-match-source" type="checkbox" checked> Брать длину и FPS из входного видео</label><p class="muted">Размер входного видео нормализуется существующим движком автоматически. Для режима без видео используются указанные размеры.</p></details>
+      <div class="actions"><button id="prepare-plan" class="primary" type="button">Подготовить план</button><button id="run-plan" type="button" disabled>Создать видео по плану ↗</button></div>
+      <div id="plan-output" hidden><div class="panel-heading"><h3>Задание и выбранные условия</h3><span id="plan-label" class="badge"></span></div><pre id="plan-prompt" class="prompt-output"></pre><div id="plan-warnings"></div><details><summary>Покрытие требований и происхождение данных</summary><pre id="plan-details" class="code-output"></pre></details></div>
+    </section>
+    <section id="job-panel" class="panel" hidden><div class="panel-heading"><h2>Генерация</h2><button id="cancel-job" class="quiet" type="button">Остановить</button></div><p id="job-stage"></p><progress id="job-progress" max="1" value="0"></progress><p id="job-error" class="error-text"></p><video id="job-video" controls playsinline hidden></video><div class="actions"><a href="/#/history" class="button-link">История генераций</a><a id="job-download" class="button-link" hidden download>Скачать видео</a></div></section>
+  </main>
+</div>
+<footer>Сценарий и мир сохраняются версионно. Видеогенератор получает подготовленное задание конкретного плана.</footer>
+</body>
+</html>

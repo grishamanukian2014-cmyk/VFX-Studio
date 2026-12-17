@@ -1,0 +1,15 @@
+# Candidate reproducible environment; full merge GPU inference remains unvalidated.
+# Install torch==2.8.0 and torchvision==0.23.0 from cu128 separately.
+huggingface-hub==0.35.3
+diffusers==0.35.1
+transformers==4.57.1
+accelerate==1.11.0
+safetensors==0.6.2
+sentencepiece==0.2.1
+ftfy==6.3.1
+numpy==2.2.6
+opencv-python-headless==4.12.0.88
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+Pillow==11.3.0
+psutil==7.2.2

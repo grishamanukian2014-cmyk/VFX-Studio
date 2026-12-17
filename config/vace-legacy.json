@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "data_dir": "D:/AI/VFXStudio",
+  "python": "D:/AI/VFXRuntime/Scripts/python.exe",
+  "resources": {
+    "ram_limit_gb": 0,
+    "cpu_percent": 100,
+    "cpu_threads": 0,
+    "turbo_enabled": false,
+    "turbo_reserve_gb": 2,
+    "turbo_cpu_target": 95
+  },
+  "default_backend": "vace-local",
+  "backends": {
+    "vace-local": {
+      "provider": "vace_skyreels",
+      "config": {
+        "checkpoint": "D:/AI/Models/VACE_Skyreels_V3_R2V_Merge/wan-14B_vace_skyreels_v3_R2V_fp16_v1.safetensors",
+        "components": "D:/AI/Models/Wan2.1-VACE-14B-Diffusers",
+        "dtype": "float16",
+        "cpu_offload": true,
+        "offload_mode": "adaptive",
+        "cache_dir": "D:/AI/VFXStudio/cache"
+      }
+    }
+  },
+  "environment": {
+    "HF_HOME": "D:/AI/Cache/huggingface",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TEMP": "D:/AI/Temp",
+    "TMP": "D:/AI/Temp"
+  }
+}
