@@ -2,6 +2,8 @@
 
 **Open-source AI video creation.**
 
+> **ALPHA SOFTWARE:** VFX Studio is an early alpha. Bugs, errors, crashes, and incomplete features are possible. Save your work regularly. Please report reproducible issues on GitHub.
+
 ## Your desktop launcher and workspace for AI video
 
 **Import your footage. Add your controls. Click Generate.**
